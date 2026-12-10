@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kunci Jawaban Kuis — Tadabbur Bacaan Shalat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    <style>
+        @font-face {
+            font-family: 'AmiriQuran';
+            src: local('Amiri Quran'), local('Traditional Arabic'), local('Scheherazade New');
+        }
+        * { box-sizing: border-box; }
+        :root {
+            --bg-color: #f5f9fc;
+            --text-color: #1e2a3e;
+            --container-bg: white;
+            --arabic-color: #0b3b2c;
+            --section-title-color: #1e5f8e;
+            --verse-bg: #f8f9fa;
+            --verse-border: #e0e0e0;
+            --link-color: #1e5f8e;
+            --link-hover: #0d3d5a;
+            --translation-color: #2c3e50;
+            --arrow-bg: #2c3e50;
+            --arrow-text: white;
+            --footnote-bg: #f0f4f8;
+            --click-caption-bg: #e0f2fe;
+            --bonus-bg: #e8f4fc;
+            --structure-bg: #f0f7ff;
+            --badge-bg: #e0f2fe;
+            --badge-text: #0369a1;
+        }
+        .dark-mode {
+            --bg-color: #121826;
+            --text-color: #eef2ff;
+            --container-bg: #1e293b;
+            --arabic-color: #7bc9ff;
+            --section-title-color: #7bc9ff;
+            --verse-bg: #2d3748;
+            --verse-border: #4a5568;
+            --link-color: #93c5fd;
+            --link-hover: #c3e2ff;
+            --translation-color: #cbd5e1;
+            --arrow-bg: #3e5a77;
+            --arrow-text: #eef2ff;
+            --footnote-bg: #2d3748;
+            --click-caption-bg: #1e3a5f;
+            --bonus-bg: #1e3a5f;
+            --structure-bg: #1e3a5f;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        a { color: var(--link-color); text-decoration: none; }
+        a:hover { color: var(--link-hover); text-decoration: underline; }
+        .arabic {
+            scroll-margin-top: 110px;
+            font-family: 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
+            font-size: 34px;
+            text-align: right;
+            direction: rtl;
+            margin: 15px 0 10px;
+            color: var(--arabic-color);
+            line-height: 2.3;
+            word-wrap: break-word;
+            white-space: normal;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+        .arabic-quran {
+            scroll-margin-top: 110px;
+            font-family: 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
+            font-size: 40px;
+            text-align: right;
+            direction: rtl;
+            margin: 20px 0 10px;
+            color: var(--arabic-color);
+            line-height: 2.5;
+            word-wrap: break-word;
+            white-space: normal;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+        .transliteration {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 15px;
+            text-align: right;
+            margin: 5px 0 10px;
+            display: none;
+            direction: ltr;
+        }
+        .translation {
+            font-size: 16px;
+            text-align: left;
+            color: var(--translation-color);
+            margin: 5px 0 15px;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 12px;
+            border-left: 3px solid var(--link-color);
+        }
+        .dark-mode .translation { background: rgba(255, 255, 255, 0.05); }
+        .bismillah {
+            text-align: center;
+            font-family: 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
+            font-size: 46px;
+            color: var(--arabic-color);
+            margin: 0 0 20px;
+            direction: rtl;
+        }
+        .toc-box {
+            background: var(--structure-bg);
+            border: 1px solid var(--verse-border);
+            border-radius: 20px;
+            padding: 16px 22px;
+            margin: 0 0 30px;
+            overflow: hidden;
+        }
+        .toc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            padding: 4px 0;
+            user-select: none;
+        }
+        .toc-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--section-title-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .toc-chevron {
+            font-size: 1rem;
+            color: var(--link-color);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+        .toc-box.toc-open .toc-chevron { transform: rotate(180deg); }
+        .toc-content {
+            display: none;
+        }
+        .toc-box.toc-open .toc-content { display: block; }
+        .toc-search {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--verse-border);
+            background: var(--container-bg);
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        .toc-search:focus { outline: 2px solid var(--link-color); outline-offset: 1px; }
+        .toc-group-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.6;
+            margin: 14px 0 6px;
+        }
+        .toc-group-label:first-of-type { margin-top: 14px; }
+        .toc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .toc-list li { margin: 1px 0; }
+        .toc-list li.toc-hidden { display: none; }
+        .toc-link {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: nowrap;
+            gap: 6px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            background: var(--click-caption-bg);
+            border-left: 3px solid var(--link-color);
+            transition: background 0.15s, transform 0.1s;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .toc-label-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        .toc-link:hover { background: var(--link-color); color: white; text-decoration: none; transform: translateX(2px); }
+        .toc-link:hover .toc-ref { color: white; opacity: 0.85; }
+        .toc-link.toc-active { background: var(--link-color); color: white; font-weight: bold; }
+        .toc-ref { font-size: 0.78em; opacity: 0.7; flex: 0 0 auto; white-space: nowrap; }
+        .toc-clickable-tag { font-size: 0.75em; opacity: 0.55; font-style: italic; margin-left: auto; }
+        .toc-no-results {
+            display: none;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            font-style: italic;
+        }
+        .toc-no-results.toc-visible { display: block; }
+        .surah-title {
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #2c7da0, #1e5f8e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-title {
+            font-size: 24px;
+            color: var(--section-title-color);
+            margin: 30px 0 20px;
+            border-left: 5px solid #2c7da0;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dhikr-card {
+            background-color: var(--verse-bg);
+            padding: 22px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 1px solid var(--verse-border);
+            transition: all 0.2s ease;
+            scroll-margin-top: 100px;
+        }
+        .theme-title {
+            font-weight: bold;
+            color: #1e7e5c;
+            margin-bottom: 6px;
+            font-size: 1.25rem;
+        }
+        .dark-mode .theme-title { color: #66d9a7; }
+        .audio-player { max-width: 400px; margin: 15px 0 5px; text-align: left; }
+        audio { width: 100%; border-radius: 40px; }
+        .audio-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+        .speed-select {
+            background: var(--verse-bg);
+            color: var(--text-color);
+            border: 1px solid var(--verse-border);
+            border-radius: 40px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .clickable-caption {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--click-caption-bg);
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            border: 1px solid var(--link-color);
+        }
+        .clickable-caption:hover { background: var(--link-color); color: white; transform: scale(1.02); }
+        .language-toggle, .dark-mode-toggle, .transliteration-toggle {
+            position: fixed;
+            right: 20px;
+            background: #2c3e50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            backdrop-filter: blur(2px);
+        }
+        .language-toggle { top: 20px; background: #2c7da0; }
+        .transliteration-toggle { top: 80px; background: #27ae60; }
+        .dark-mode-toggle { top: 140px; background: #8e44ad; }
+        .scroll-arrow, .scroll-arrow-double {
+            position: fixed;
+            background: var(--arrow-bg);
+            color: var(--arrow-text);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            z-index: 1000;
+            transition: 0.2s;
+            border: 1px solid var(--verse-border);
+        }
+        .scroll-arrow { left: 20px; }
+        .scroll-arrow.up { top: 200px; }
+        .scroll-arrow.down { bottom: 90px; }
+        .scroll-arrow-double { right: 20px; }
+        .scroll-arrow-double.up-double { top: 200px; }
+        .scroll-arrow-double.down-double { bottom: 90px; }
+        .scroll-arrow:hover, .scroll-arrow-double:hover { transform: scale(1.05); background: var(--link-color); color: white; }
+        .top-home-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            margin-right: 15px;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid var(--link-color);
+            font-weight: 500;
+            background: var(--container-bg);
+        }
+        .top-home-link:hover { background-color: var(--link-color); color: white; text-decoration: none; }
+        .reference { font-size: 0.85rem; margin-top: 10px; color: var(--link-color); }
+        .reference-inline { font-size: 0.75em; font-weight: normal; opacity: 0.8; }
+        .info-box { background: var(--bonus-bg); padding: 20px; border-radius: 20px; text-align: center; margin: 20px 0; }
+        .back-to-top {
+            display: flex;
+            justify-content: center;
+            margin: 24px 0 10px;
+        }
+        .back-to-top-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: var(--verse-bg);
+            border: 1px solid var(--verse-border);
+            color: var(--link-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.15s;
+        }
+        .back-to-top-link i { font-size: 1.05rem; }
+        .back-to-top-link:hover { background: var(--link-color); color: white; text-decoration: none; transform: translateY(-2px); }
+        .surah-pagination {
+            display: flex;
+            justify-content: flex-end;
+            margin: 40px 0 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--verse-border);
+        }
+        .pagination-next {
+            background: var(--verse-bg);
+            padding: 10px 24px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            border: 1px solid var(--verse-border);
+        }
+        .pagination-next:hover { background: var(--link-color); color: white; text-decoration: none; }
+        .three-columns { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+        .column-card { flex: 1; background: var(--verse-bg); border-radius: 20px; padding: 20px; border: 1px solid var(--verse-border); min-width: 220px; }
+        .source-note { background: var(--verse-bg); border-left: 4px solid #2c7da0; padding: 12px 18px; border-radius: 16px; margin: 20px 0; }
+        .quality-badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-weight: bold;
+            padding: 4px 14px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 640px) {
+            .language-toggle, .dark-mode-toggle { padding: 5px 12px; font-size: 12px; right: 12px; }
+            .scroll-arrow, .scroll-arrow-double { width: 38px; height: 38px; }
+            .arabic { font-size: 20px; }
+            .arabic-quran { font-size: 24px; }
+        }
+        footer { text-align: center; margin-top: 40px; font-size: 13px; opacity: 0.7; }
+        .hidden { display: none; }
+        .scroll-target { scroll-margin-top: 100px; }
+        .arabic, .arabic-quran { unicode-bidi: embed; }
+        /* ---------- Quiz additions ---------- */
+        .subtitle { text-align:center; opacity:.75; margin:-6px 0 24px; font-size:.95rem; }
+        .quiz-links { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 16px; font-size:.9rem; }
+        .quiz-links a { background:var(--badge-bg); color:var(--badge-text); padding:4px 12px; border-radius:999px; }
+        .q-stem { font-weight:600; margin:8px 0 10px; }
+        .q-stem-alt { font-size:.9rem; opacity:.7; margin:-6px 0 10px; font-style:italic; }
+        .opt-list { list-style:none; padding:0; margin:0 0 12px; }
+        .opt-list li { display:flex; gap:10px; align-items:flex-start; padding:8px 12px; margin:6px 0; border:1px solid var(--verse-border); border-radius:12px; background:var(--verse-bg); }
+        .opt-list li .letter { flex:0 0 28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; background:var(--container-bg); border:1px solid var(--verse-border); }
+        .opt-list li .gloss { display:block; font-size:.85rem; opacity:.65; }
+        .opt-list li.correct { border:2px solid #16a34a; background:rgba(22,163,74,.10); }
+        .opt-list li.correct .letter { background:#16a34a; color:#fff; border-color:#16a34a; }
+        .opt-list li.correct::after { content:"\2714"; margin-left:auto; color:#16a34a; font-weight:bold; }
+        .answer-box { background:var(--bonus-bg); border-radius:14px; padding:12px 16px; margin:10px 0; }
+        .answer-box .lbl { font-weight:bold; color:var(--section-title-color); }
+        .ref-line { font-size:.85rem; opacity:.75; margin-top:6px; }
+        .verse-block { margin:6px 0 14px; padding:4px 14px; border-right:4px solid var(--arabic-color); }
+        .opt-list li[data-pick] { cursor:pointer; transition: border-color .15s, background .15s; }
+        .opt-list li[data-pick]:hover { border-color: var(--link-color); }
+        .opt-list li.wrong { border:2px solid #dc2626; background:rgba(220,38,38,.08); }
+        .opt-list li.wrong .letter { background:#dc2626; color:#fff; border-color:#dc2626; }
+        .ans-btn { border:none; background:var(--link-color); color:#fff; padding:8px 16px; border-radius:999px; font-size:.95rem; font-weight:600; cursor:pointer; margin:4px 0 6px; }
+        .ans-btn:hover { filter:brightness(1.1); }
+        .ans-all { margin:4px 0 18px; }
+        /* ---- About pop-up (same as "About Arrahman Tours" in index.html) ---- */
+        .about-open { cursor: pointer; }
+        .about-open:hover, .about-open:focus-visible { filter: brightness(1.2); outline: none; }
+        .about-i { font-size: 0.55em; vertical-align: middle; color: #c9a86a; -webkit-text-fill-color: #c9a86a; }
+        .about-hint { text-align: center; font-size: .85rem; opacity: .6; margin: -18px 0 22px; cursor: pointer; }
+        .about-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(20,14,8,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.25s ease; }
+        .about-overlay.show { opacity: 1; }
+        .about-overlay[hidden] { display: none; }
+        .about-win { position: relative; width: min(820px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #fdf3e5; color: #2b2017; border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); padding: 46px 48px 54px; transform: translateY(14px) scale(0.98); transition: transform 0.25s ease; }
+        .about-overlay.show .about-win { transform: none; }
+        .about-win h2 { font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700; color: #3d2412; text-align: center; letter-spacing: 0.08em; text-transform: uppercase; font-size: clamp(1.61rem, 4.6vw, 2.875rem); line-height: 1.2; margin: 0 0 28px; }
+        .about-box { position: relative; z-index: 1; background: #d3b78a; padding: 28px 30px; box-shadow: 0 22px 26px -18px rgba(0,0,0,0.45); font-family: 'Open Sans', 'Segoe UI', sans-serif; font-size: 1.173rem; line-height: 1.75; letter-spacing: 0.06em; }
+        .about-box p { margin: 0 0 1.1em; }
+        .about-box p:last-child { margin-bottom: 0; }
+        .about-box strong { font-weight: 700; }
+        .about-wave { position: absolute; left: 0; bottom: 0; width: 230px; height: 150px; pointer-events: none; z-index: 0; }
+        .about-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #c9a86a; background: #fff8ee; color: #3d2412; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .about-close:hover { background: #3d2412; color: #fff8ee; }
+        .about-flyer { position: relative; z-index: 1; margin: 26px auto 0; max-width: 560px; }
+        .about-flyer img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.3); cursor: zoom-in; }
+        .about-flyer figcaption { text-align: center; font-size: .9rem; margin-top: 10px; color: #3d2412; }
+        body.about-lock { overflow: hidden; }
+        @media (max-width: 640px) { .about-win { padding: 52px 18px 34px; } .about-box { padding: 20px 18px; font-size: 1.058rem; letter-spacing: 0.03em; } .about-wave { width: 150px; height: 100px; } }
+        @media (prefers-reduced-motion: reduce) { .about-overlay, .about-win { transition: none; } }
+        @keyframes x-yellow-blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(255,230,0,0.6); } 50% { opacity: 0.35; box-shadow: 0 0 0 0 rgba(255,230,0,0); } }
+        #aboutClose { background: #FFE600 !important; color: #111 !important; border: none !important; animation: x-yellow-blink 1s ease-in-out infinite !important; padding: 0; }
+        #aboutClose svg { width: 70% !important; height: 70% !important; }
+        #aboutClose path { stroke-width: 3; }
+        #aboutClose:hover, #aboutClose:focus-visible { animation: none !important; opacity: 1; background: #FFF176 !important; }
+        @media (prefers-reduced-motion: reduce) { #aboutClose { animation: none !important; } }
+        .lightbox { z-index: 9999; }
+        /* ---- Closing du'a (same as index.html) ---- */
+        .closing-dua { margin: 34px auto 6px; max-width: 760px; text-align: center; font-style: italic; color: var(--translation-color); background: var(--footnote-bg); border-radius: 16px; padding: 16px 22px; line-height: 1.7; }
+        .closing-dua .closing-icon { font-style: normal; display: block; font-size: 1.794rem; margin-bottom: 4px; }
+        .closing-dua p { margin: 0 0 8px; }
+        .closing-dua p:last-child { margin-bottom: 0; font-size: 0.92em; opacity: 0.85; }
+        .closing-dua .ar-word { font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif; font-style: normal; font-size: 1.69em; color: var(--arabic-color); unicode-bidi: isolate; }
+        @media (max-width: 700px) { .closing-dua { margin: 18px auto 2px; padding: 11px 16px; font-size: 0.989rem; line-height: 1.55; } }
+        /* ---- Footer (same as Arrahman_Umrah.html) ---- */
+        footer { text-align: center; margin-top: 28px; font-size: 13px; line-height: 1.5; opacity: 0.7; }
+        @media (max-width: 700px) { footer { font-size: 11px; } }
+        .verse-note { background: var(--bonus-bg); border-radius: 12px; padding: 10px 14px; margin: 8px 0 4px; font-size: .92rem; line-height: 1.6; }
+        .used-in { font-size: .8rem; font-weight: 600; margin-left: 6px; white-space: normal; }
+        .used-in-link { display: inline-block; background: var(--badge-bg); color: var(--badge-text); padding: 2px 10px; border-radius: 999px; margin: 2px 2px; cursor: pointer; text-decoration: none; }
+        .used-in-link:hover { filter: brightness(1.1); }
+        .quiz-launch .small { opacity:.75; margin:2px 0 10px; }
+        .quiz-pop { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:1100; padding:3vh 3vw; }
+        .quiz-pop.open { display:flex; }
+        .quiz-dialog { background:var(--container-bg); color:var(--text-color); border-radius:16px; width:min(980px,100%); height:100%; display:flex; flex-direction:column; box-shadow:0 12px 40px rgba(0,0,0,.35); overflow:hidden; }
+        .quiz-dialog > .pdf-bar { font-size:16px; padding:8px 10px 8px 16px; }
+        .quiz-pop-body { flex:1; overflow:auto; padding:18px 22px 30px; overscroll-behavior:contain; }
+        .quiz-pop-body .dhikr-card { scroll-margin-top:10px; }
+        .ans-inline { margin:8px 0 4px; }
+        .ans-inline .ans-letter { margin-bottom:8px; }
+        .key-wrap { margin-bottom:16px; }
+        body.quiz-open { overflow:hidden; }
+        @media (max-width:700px) { .quiz-pop { padding:0; } .quiz-dialog { border-radius:0; } .quiz-pop-body { padding:12px 12px 24px; } }
+        .ans-modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:1300; padding:16px; }
+        .ans-modal.open { display:flex; }
+        .ans-dialog { background:var(--container-bg); color:var(--text-color); border-radius:14px; width:min(640px,100%); max-height:88vh; display:flex; flex-direction:column; box-shadow:0 12px 40px rgba(0,0,0,.35); overflow:hidden; }
+        .ans-dialog .pdf-bar { font-size:15px; }
+        .ans-content { padding:14px 18px; overflow:auto; }
+        .ans-verdict { font-weight:bold; font-size:1.05rem; margin-bottom:8px; }
+        .ans-verdict.ok { color:#16a34a; } .ans-verdict.no { color:#dc2626; }
+        .ans-letter { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:2px solid #16a34a; background:rgba(22,163,74,.10); border-radius:12px; font-weight:600; }
+        .ans-letter .letter { flex:0 0 28px; height:28px; border-radius:50%; background:#16a34a; color:#fff; display:flex; align-items:center; justify-content:center; }
+        .ans-letter .gloss { display:block; font-weight:normal; font-size:.85rem; opacity:.7; }
+        .key-table { width:100%; border-collapse:collapse; margin:10px 0 20px; font-size:.95rem; }
+        .key-table th, .key-table td { border:1px solid var(--verse-border); padding:6px 10px; text-align:left; }
+        .key-table th { background:var(--structure-bg); }
+        .key-table td.ans { font-weight:bold; color:#16a34a; text-align:center; width:70px; }
+        .key-table a { cursor:pointer; }
+        .note-box { background:var(--footnote-bg); border-radius:14px; padding:12px 16px; font-size:.9rem; margin:20px 0; }
+        .toc-link { cursor:pointer; }
+        .media-grid { display:grid; grid-template-columns: 1.4fr 1fr; gap:18px; align-items:start; margin:10px 0 22px; }
+        @media (max-width: 760px) { .media-grid { grid-template-columns: 1fr; } }
+        .media-card { border:1px solid var(--verse-border); border-radius:16px; background:var(--verse-bg); padding:12px; }
+        .media-card h3 { margin:0 0 8px; font-size:1rem; color:var(--section-title-color); }
+        .watch-line { margin: 4px 0 2px; font-size: 1.05rem; font-weight: 600; }
+        .video-wrap { position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#000; }
+        .video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+        .media-card img { width:100%; border-radius:12px; cursor:zoom-in; display:block; }
+        .media-card .small { font-size:.85rem; opacity:.75; margin-top:6px; }
+        .media-missing { padding:30px 12px; text-align:center; opacity:.6; font-style:italic; border:2px dashed var(--verse-border); border-radius:12px; }
+        .poster-wrap { max-width:520px; margin:0 auto; }
+        .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:9999; cursor:zoom-out; padding:20px; }
+        .lightbox.open { display:flex; }
+        .lightbox img { max-width:100%; max-height:100%; border-radius:8px; }
+
+        /* ---------- Pop-up viewer (same pattern as Arrahman_Umrah.html) ---------- */
+        .pdf-player { position: fixed; right: 76px; bottom: 20px; width: 440px; max-width: calc(100vw - 24px); background: var(--container-bg); border: 1px solid var(--verse-border); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.3); z-index: 1200; overflow: hidden; display: flex; flex-direction: column; }
+        .pdf-player.hidden { display: none; }
+        .pdf-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; background: #2c3e50; color: #fff; font-size: 16px; font-weight: bold; }
+        .pdf-bar .pdf-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pdf-bar button, .pdf-bar a.pdf-ext { border: none; background: rgba(255,255,255,0.12); color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; }
+        .pdf-bar button:hover, .pdf-bar a.pdf-ext:hover { background: rgba(255,255,255,0.25); }
+        .pdf-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .pdf-body { position: relative; height: min(70vh, 560px); background: #525659; }
+        .pdf-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+        .pdf-hint { font-size: 12px; padding: 4px 10px; background: var(--footnote-bg); color: var(--text-color); opacity: .8; }
+        .pdf-player.large { left: 5vw; right: 5vw; top: 5vh; bottom: 5vh; width: auto; max-width: none; }
+        .pdf-player.large .pdf-body { height: auto; flex: 1; }
+        .pdf-player.minimized { width: 240px; }
+        .pdf-player.minimized .pdf-body, .pdf-player.minimized .pdf-hint { display: none; }
+        @media (max-width: 700px) {
+            .pdf-player { left: 12px; right: 12px; bottom: 12px; width: auto; }
+            .pdf-body { height: 65vh; }
+            .pdf-player.minimized { left: auto; width: 220px; }
+            .pdf-player.large { left: 0; right: 0; top: 0; bottom: 0; border-radius: 0; }
+        }
+        @media print { .pdf-player { display: none !important; } }
+        .related-label { font-size: .85rem; font-weight: bold; color: var(--section-title-color); margin: 4px 0 -4px; }
+        /* ---- Compact toggles & smaller footer ---- */
+        .language-toggle, .dark-mode-toggle, .transliteration-toggle { padding: 5px 12px; font-size: 12px; gap: 6px; right: 14px; border-radius: 30px; line-height: 1.2; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+        .language-toggle { top: 14px; }
+        .transliteration-toggle { top: 46px; }
+        .dark-mode-toggle { top: 78px; }
+        footer, footer span { font-size: 9.5px !important; margin-top: 18px; letter-spacing: .01em; }
+        @media (max-width: 700px) {
+            .language-toggle, .dark-mode-toggle, .transliteration-toggle { padding: 4px 10px; font-size: 11px; right: 10px; }
+            .language-toggle { top: 10px; }
+            .transliteration-toggle { top: 38px; }
+            .dark-mode-toggle { top: 66px; }
+            footer, footer span { font-size: 8.5px !important; }
+        }
+        /* ---- Smaller closing du'a ---- */
+        .closing-dua { font-size: 12.5px; line-height: 1.55; padding: 10px 16px; margin: 24px auto 4px; }
+        .closing-dua .closing-icon { font-size: 1.2rem; margin-bottom: 2px; }
+        .closing-dua p { margin: 0 0 4px; }
+        .closing-dua .ar-word { font-size: 1.35em; }
+        @media (max-width: 700px) {
+            .closing-dua { font-size: 11px; padding: 8px 12px; margin-top: 16px; }
+            .closing-dua .closing-icon { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toggle Buttons -->
+    <div id="languageToggle" class="language-toggle"><i class="fas fa-flag"></i> 🇬🇧 English</div>
+    <div id="transliterationToggle" class="transliteration-toggle"><i class="fas fa-language"></i> Tampilkan Transliterasi</div>
+    <div id="darkModeToggle" class="dark-mode-toggle"><i class="fas fa-moon"></i> Mode Gelap</div>
+    <div id="scrollUp" class="scroll-arrow up"><i class="fas fa-chevron-up"></i></div>
+    <div id="scrollDown" class="scroll-arrow down"><i class="fas fa-chevron-down"></i></div>
+    <div id="doubleUpScroll" class="scroll-arrow-double up-double"><i class="fas fa-angles-up"></i></div>
+    <div id="doubleDownScroll" class="scroll-arrow-double down-double"><i class="fas fa-angles-down"></i></div>
+
+    <div class="container">
+        <div class="bismillah">﷽</div>
+        <div id="english-content" class="hidden"></div>
+        <div id="indonesian-content"></div>
+        <footer id="siteFooter"></footer>
+    </div>
+
+    <!-- About the class pop-up (click the page title) — same as "About" in index.html -->
+    <div class="about-overlay" id="aboutOverlay" hidden>
+        <div class="about-win" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+            <button type="button" class="about-close" id="aboutClose" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+            <svg class="about-wave" viewBox="0 0 230 150" aria-hidden="true"><g fill="none" stroke="#3d2412" stroke-width="0.8" opacity="0.85"><path d="M-10 20 C 40 10, 70 40, 100 95 S 170 150, 230 120" /><path d="M-10 24 C 40 14, 70 43, 100 93 S 170 147, 230 122" /><path d="M-10 28 C 40 18, 70 46, 100 91 S 170 144, 230 124" /><path d="M-10 32 C 40 22, 70 49, 100 89 S 170 141, 230 126" /><path d="M-10 36 C 40 26, 70 52, 100 87 S 170 138, 230 128" /></g></svg>
+            <div id="aboutBody"></div>
+        </div>
+    </div>
+
+    <div id="lightbox" class="lightbox"><img alt=""></div>
+
+    <!-- Pop-up viewer: every link opens here instead of a new tab -->
+    <div class="pdf-player hidden" id="pdfPlayer" role="dialog" aria-label="Viewer">
+        <div class="pdf-bar">
+            <span class="pdf-title" id="pdfTitle"></span>
+            <a class="pdf-ext" id="pdfExt" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button type="button" id="pdfSize"></button>
+            <button type="button" id="pdfMin"></button>
+            <button type="button" id="pdfClose"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="pdf-hint" id="pdfHint"></div>
+        <div class="pdf-body" id="pdfBody"></div>
+    </div>
+
+    <!-- All content variables live in quiz-data.js -->
+    <script src="quiz-data.js"></script>
+    <script>
+        (function() {
+            const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
+            const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            // "51:56" or "96:1-5" → Quran.com (English) / Qur'an Kemenag (Indonesian)
+            function quranUrl(ref, lang) {
+                const [sur, ay] = ref.split(':'), [a1, a2 = a1] = ay.split('-');
+                let url = QURAN_LINKS[lang].replace('{s}', sur).replace('{a1}', a1).replace('{a2}', a2);
+                if (lang === 'en' && a1 === a2) url = url.replace(`/${a1}-${a2}`, `/${a1}`);
+                return url;
+            }
+            let LANG_NOW = 'id';
+            const qLink = ref => `<a href="${quranUrl(ref, LANG_NOW)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${VERSES[ref] ? VERSES[ref].surah + ' ' : ''}${ref}">${ref}</a>`;
+
+            function verseHtml(ref, lang) {
+                const v = VERSES[ref]; if (!v) return '';
+                return `<div class="verse-block">
+                    <div class="arabic-quran" data-ref="${ref}">${v.arabic}</div>
+                    <div class="transliteration">${esc(v.translit)}</div>
+                    <div class="translation">${esc(v[lang])} <a href="${quranUrl(ref, lang)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${v.surah} ${ref}">(${lang==='en'?"Qur'an":'QS.'} ${v.surah} ${ref})</a><div class="ref-line">${TRANSLATION_CREDIT[lang]}</div></div>
+                    ${v.note ? `<div class="verse-note"><i class="fas fa-lightbulb"></i> ${v.note[lang]}</div>` : ''}
+                </div>`;
+            }
+
+            function mediaHtml(sess, lang) {
+                const L = MEDIA_LABELS[lang], t = sess[lang];
+                const yt = `https://www.youtube.com/watch?v=${sess.youtubeId}`;
+                const info = sess.infographic
+                    ? `<img src="${sess.infographic}" alt="${esc(t.title)}" loading="lazy" data-lightbox><div class="small"><i class="fas fa-magnifying-glass-plus"></i> ${L.enlarge}</div>`
+                    : `<div class="media-missing">${esc(t.infoMissing)}</div>`;
+                return `<div id="sesi${sess.n}" class="media-grid">
+                    <div class="media-card"><h3><i class="fab fa-youtube"></i> ${L.recording} — ${esc(t.title)}</h3>
+                        <p class="watch-line"><a data-viewer-title="${esc(t.title)} (${L.recording})" href="${yt}">▶ ${L.watch}</a></p>
+                        <div class="small"><a href="${yt}" target="_blank">${L.openYT}</a> · <a href="${LINKS.playlist}" target="_blank" data-viewer-title="Playlist — Tadabbur Bacaan Sholat Angkatan 2">${L.playlist}</a></div>
+                    </div>
+                    <div class="media-card"><h3><i class="fas fa-image"></i> ${L.infographic}</h3>${info}</div>
+                </div>`;
+            }
+
+            // A launcher card on the page + a self-contained pop-up (same pattern as the quizzes)
+            function popOpen(key, title, icon, info, M) {
+                return `<div id="${key}" class="dhikr-card quiz-launch">
+                        <div class="theme-title"><i class="fas ${icon}"></i> ${esc(title)}</div>
+                        <div class="small">${esc(info)}</div>
+                        <button type="button" class="ans-btn" data-open-quiz="${key}"><i class="fas fa-up-right-from-square"></i> ${M.openWord}</button>
+                    </div>
+                    <div class="quiz-pop" id="pop-${key}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+                      <div class="quiz-dialog">
+                        <div class="pdf-bar"><span class="pdf-title">${esc(title)}</span>
+                            <button type="button" data-close-quiz title="${M.closeWord}" aria-label="${M.closeWord}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+                        <div class="quiz-pop-body">`;
+            }
+            const popClose = '</div></div></div>';
+
+            function build(lang) {
+                LANG_NOW = lang;
+                const M = PAGE_META[lang], sfx = lang === 'en' ? 'en' : 'id';
+                let toc = '', body = '', keyTables = '';
+
+                // TOC — media
+                toc += `<div class="toc-group-label">${MEDIA_LABELS[lang].group}</div><ul class="toc-list">`;
+                SESSIONS.forEach(se => {
+                    toc += `<li><a class="toc-link" data-target="sesi${se.n}" data-title="${esc(se[lang].title)}"><span class="toc-label-text">${esc(se[lang].title)}</span><span class="toc-ref"><i class="fab fa-youtube"></i></span></a></li>`;
+                });
+                toc += `<li><a class="toc-link" data-target="about" data-title="${esc(ABOUT[lang].title)} — ${esc(POSTER[lang].title)}"><span class="toc-label-text">${esc(ABOUT[lang].title)} &amp; ${esc(POSTER[lang].title)}</span><span class="toc-ref"></span></a></li></ul>`;
+                // TOC — answer keys
+                toc += `<div class="toc-group-label">${M.groupKeys}</div><ul class="toc-list">`;
+                QUIZZES.forEach(qz => {
+                    toc += `<li><a class="toc-link" data-target="${qz.key}" data-title="${esc(qz[lang].title)}"><span class="toc-label-text">${esc(qz[lang].title)}</span><span class="toc-ref">${qz.questions.filter(q=>q.verse).map(q=>q.verse).filter((x,i,a)=>a.indexOf(x)===i).join(', ')}</span></a></li>`;
+                });
+                toc += `</ul><div class="toc-group-label">${M.groupVerses}</div><ul class="toc-list">`;
+                Object.keys(VERSES).forEach(ref => {
+                    toc += `<li><a class="toc-link" data-target="v-${ref}" data-title="${esc(VERSES[ref].surah)}"><span class="toc-label-text">${esc(VERSES[ref].surah)}</span><span class="toc-ref">${ref}</span></a></li>`;
+                });
+                toc += `</ul><div class="toc-group-label">${M.groupQA}</div><ul class="toc-list">`;
+                QA.forEach((qa,i) => {
+                    toc += `<li><a class="toc-link" data-target="${qa.id}" data-title="${esc(qa['q_'+lang])}"><span class="toc-label-text">${i+1}. ${esc(qa['q_'+lang])}</span><span class="toc-ref"></span></a></li>`;
+                });
+                toc += `</ul>`;
+
+                QUIZZES.forEach(qz => {
+                    // compact key table
+                    let rows = qz.questions.map(q => `<tr><td>${q.n}${q.formNo?` <small>(form #${q.formNo})</small>`:''}</td><td class="ans">${q.answer}</td><td><a data-jump="${qz.key}-q${q.n}">${esc(q['q_'+lang])}</a></td></tr>`).join('');
+                    body += `<div id="${qz.key}" class="dhikr-card quiz-launch">
+                        <div class="theme-title"><i class="fas fa-circle-check"></i> ${esc(qz[lang].title)}</div>
+                        <div class="small">${qz.questions.length} ${M.questionsWord}</div>
+                        <button type="button" class="ans-btn" data-open-quiz="${qz.key}"><i class="fas fa-up-right-from-square"></i> ${M.openQuiz}</button>
+                    </div>
+                    <div class="quiz-pop" id="pop-${qz.key}" role="dialog" aria-modal="true" aria-label="${esc(qz[lang].title)}">
+                      <div class="quiz-dialog">
+                        <div class="pdf-bar"><span class="pdf-title">${esc(qz[lang].title)}</span>
+                            <button type="button" data-close-quiz title="${M.closeWord}" aria-label="${M.closeWord}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+                        <div class="quiz-pop-body">
+                        <div class="quiz-links">
+                            <a href="${qz.link}" target="_blank" data-viewer-title="${esc(qz[lang].title)}"><i class="fas fa-file-pen"></i> Google Form</a>
+                            <a href="${qz.recording}" target="_blank"><i class="fab fa-youtube"></i> ${lang==='en'?'Recording':'Rekaman'}</a>
+                        </div>
+                        ${SESSIONS.filter(se => se.quiz === qz.key).map(se => mediaHtml(se, lang)).join('')}
+                        <button type="button" class="ans-btn ans-all" data-key-table><i class="fas fa-key"></i> ${M.showAllAnswers}</button>
+                        <div class="key-wrap" hidden><table class="key-table"><tr><th>${M.keyTableQ}</th><th>${M.keyTableA}</th><th>${M.keyTableTopic}</th></tr>${rows}</table></div>`;
+                    qz.questions.forEach(q => {
+                        const stem = lang==='en' ? q.q_en : q.q_id;
+                        const alt  = lang==='en' ? q.q_id : '';
+                        const opts = q.options.map(o => `<li data-pick="${o[0]}" tabindex="0" role="button"><span class="letter">${o[0]}</span><span>${esc(o[1])}${lang==='en'?`<span class="gloss">${esc(o[2])}</span>`:''}</span></li>`).join('');
+                        body += `<div id="${qz.key}-q${q.n}" class="dhikr-card">
+                            <div class="theme-title">${q.n}. ${esc(stem)} ${q.verse?`<span class="reference-inline">(${qLink(q.verse)})</span>`:''}</div>
+                            ${alt?`<div class="q-stem-alt">${esc(alt)}</div>`:''}
+                            ${q.verse ? verseHtml(q.verse, lang) : ''}
+                            ${(q.related||[]).map(r => `<div class="related-label">${lang==='en'?'Related verse':'Ayat terkait'} — QS. ${esc(VERSES[r].surah)} ${qLink(r)}</div>${verseHtml(r, lang)}`).join('')}
+                            <ul class="opt-list">${opts}</ul>
+                            <button type="button" class="ans-btn" data-answer="${qz.key}-q${q.n}"><i class="fas fa-key"></i> ${M.showAnswer}</button>
+                            <div class="ans-inline" hidden><div class="ans-verdict-slot"></div><div class="ans-verdict">${M.answerLabel}:</div>
+                                <div class="ans-letter"><span class="letter">${q.answer}</span> ${esc(q.options.find(o=>o[0]===q.answer)[1])}${lang==='en'?`<span class="gloss">${esc(q.options.find(o=>o[0]===q.answer)[2])}</span>`:''}</div>
+                                <div class="answer-box"><span class="lbl">${M.whyLabel}:</span> ${esc(lang==='en'?q.why_en:q.why_id)}
+                                    <div class="ref-line"><i class="fas fa-book"></i> ${M.refLabel}: ${esc(q.ref)}</div>
+                                </div>
+                            </div>
+                        </div>`;
+                    });
+                    body += `</div></div></div>`;
+                });
+
+                // Verses section
+                body += popOpen('ayat', M.groupVerses, 'fa-book-quran', `${Object.keys(VERSES).length} ${M.versesWord} · ${Object.keys(VERSES).join(', ')}`, M);
+                Object.keys(VERSES).forEach(ref => {
+                    const v = VERSES[ref];
+                    // Which quiz questions cite this ayah (as main verse or related verse)
+                    const usedIn = [];
+                    QUIZZES.forEach(qz => qz.questions.forEach(q => {
+                        if (q.verse === ref || (q.related || []).includes(ref))
+                            usedIn.push(`<a class="used-in-link" data-jump="${qz.key}-q${q.n}" title="${esc(lang==='en'?q.q_en:q.q_id)}">${esc(qz[lang].title.split(' — ')[0])} no. ${q.n}${q.verse === ref ? '' : ` (${M.relatedWord})`}</a>`);
+                    }));
+                    const usedHtml = usedIn.length ? `<span class="used-in"><i class="fas fa-circle-check"></i> ${usedIn.join(' ')}</span>` : '';
+                    body += `<div id="v-${ref}" class="dhikr-card"><div class="theme-title">QS. ${esc(v.surah)} <span class="reference-inline">(${qLink(ref)})</span> ${usedHtml}</div>${verseHtml(ref, lang)}</div>`;
+                });
+                body += popClose;
+
+                // Q&A section
+                body += popOpen('qa', M.groupQA, 'fa-comments', `${QA.length} ${M.qaWord}`, M);
+                QA.forEach((qa,i) => {
+                    body += `<div id="${qa.id}" class="dhikr-card"><div class="theme-title">${i+1}. ${esc(qa['q_'+lang])}</div><div class="answer-box">${esc(qa['a_'+lang])}</div></div>`;
+                });
+                body += popClose;
+                body += `<div class="note-box"><i class="fas fa-circle-info"></i> ${esc(M.note)}<br><a href="${LINKS.playlist}" target="_blank" data-viewer-title="Playlist — Tadabbur Bacaan Sholat Angkatan 2"><i class="fab fa-youtube"></i> ${MEDIA_LABELS[lang].playlist}: ${LINKS.playlist}</a></div>`;
+                body += `<div class="closing-dua"><span class="closing-icon" aria-hidden="true">🤲</span>${CLOSING[lang].map(p => `<p>${p}</p>`).join('')}</div>`;
+
+                return `<h1 class="surah-title about-open" role="button" tabindex="0" aria-haspopup="dialog" title="${esc(ABOUT[lang].title)}">${esc(M.title)} <i class="fas fa-circle-info about-i" aria-hidden="true"></i></h1>
+                    <div class="about-hint about-open" role="button" tabindex="0">ⓘ ${esc(ABOUT[lang].hint)}</div>
+                    <div class="subtitle">${esc(M.subtitle)}</div>
+                    <nav class="toc-box" id="toc-${sfx}">
+                        <div class="toc-header" id="toc-header-${sfx}">
+                            <div class="toc-title"><i class="fas fa-list"></i> ${M.tocTitle} <span class="toc-clickable-tag">${M.tocClickable}</span></div>
+                            <i class="fas fa-chevron-down toc-chevron"></i>
+                        </div>
+                        <div class="toc-content">
+                            <input type="text" class="toc-search" id="toc-search-${sfx}" placeholder="${M.tocSearch}">
+                            ${toc}
+                            <div class="toc-no-results" id="toc-no-results-${sfx}">${M.tocNoResults}</div>
+                        </div>
+                    </nav>${body}`;
+            }
+
+            /* ---------- About pop-up + footer ---------- */
+            function aboutHtml(lang) {
+                const A = ABOUT[lang], P = POSTER[lang];
+                return `<div data-about="${lang}"><h2 id="aboutTitle${lang === 'id' ? 'Id' : ''}">${esc(A.title)}</h2>
+                    <div class="about-box">${A.paras.map(p => `<p>${p}</p>`).join('')}</div></div>
+                    <figure class="about-flyer"><img src="${POSTER.image}" alt="${esc(P.title)}" data-lightbox>
+                    <figcaption>${esc(P.caption)}<br><a href="${LINKS.playlist}" target="_blank" data-viewer-title="Playlist — Tadabbur Bacaan Sholat Angkatan 2"><i class="fab fa-youtube"></i> ${LINKS.playlist}</a></figcaption></figure>`;
+            }
+            function hijriYear() {
+                try { const y = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { year: 'numeric' }).format(new Date()); return parseInt(y, 10) || FOOTER.hijriFallback; }
+                catch (e) { return FOOTER.hijriFallback; }
+            }
+            function renderFooter(lang) {
+                document.getElementById('siteFooter').innerHTML = `© <span data-hijri>${hijriYear()}</span> ${FOOTER.hijriSuffix[lang]} / ${new Date().getFullYear()} ${FOOTER.gregSuffix[lang]} — ${esc(FOOTER[lang])}`;
+            }
+            const aboutOv = document.getElementById('aboutOverlay');
+            let aboutLastFocus = null;
+            function openAbout() {
+                const lang = isEn() ? 'en' : 'id';
+                document.getElementById('aboutBody').innerHTML = aboutHtml(lang);
+                aboutOv.querySelector('.about-win').setAttribute('aria-labelledby', lang === 'id' ? 'aboutTitleId' : 'aboutTitle');
+                document.getElementById('aboutClose').setAttribute('aria-label', lang === 'id' ? 'Tutup' : 'Close');
+                aboutLastFocus = document.activeElement;
+                aboutOv.hidden = false; document.body.classList.add('about-lock');
+                requestAnimationFrame(() => aboutOv.classList.add('show'));
+                aboutOv.querySelector('.about-win').scrollTop = 0;
+                document.getElementById('aboutClose').focus();
+            }
+            function closeAbout() {
+                aboutOv.classList.remove('show'); document.body.classList.remove('about-lock');
+                setTimeout(() => { aboutOv.hidden = true; }, 250);
+                if (aboutLastFocus) aboutLastFocus.focus();
+            }
+
+            const englishDiv = document.getElementById('english-content');
+            const indoDiv = document.getElementById('indonesian-content');
+            englishDiv.innerHTML = build('en');
+            indoDiv.innerHTML = build('id');
+
+            const langToggle = document.getElementById('languageToggle');
+            const translitToggle = document.getElementById('transliterationToggle');
+            const darkToggle = document.getElementById('darkModeToggle');
+            const translitEls = document.querySelectorAll('.transliteration');
+            const store = { get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}}, set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}} };
+            const params = new URLSearchParams(location.search);
+            const isEn = () => !englishDiv.classList.contains('hidden');
+            const active = () => isEn() ? englishDiv : indoDiv;
+
+            function updateUI() {
+                const en = isEn(), tv = translitEls[0]?.style.display === 'block', dark = document.body.classList.contains('dark-mode');
+                langToggle.innerHTML = en ? '<i class="fas fa-flag"></i> 🇮🇩 Bahasa Indonesia' : '<i class="fas fa-flag"></i> 🇬🇧 English';
+                translitToggle.innerHTML = '<i class="fas fa-language"></i> ' + (en ? (tv?'Hide':'Show')+' Transliteration' : (tv?'Sembunyikan':'Tampilkan')+' Transliterasi');
+                darkToggle.innerHTML = dark ? '<i class="fas fa-sun"></i> '+(en?'Light Mode':'Mode Terang') : '<i class="fas fa-moon"></i> '+(en?'Dark Mode':'Mode Gelap');
+            }
+            function setLang(l){ englishDiv.classList.toggle('hidden', l!=='english'); indoDiv.classList.toggle('hidden', l==='english'); store.set('quizLanguage', l); renderFooter(l === 'english' ? 'en' : 'id'); updateUI(); }
+            function setTr(v){ translitEls.forEach(e=>e.style.display=v?'block':'none'); store.set('transliteration', v); updateUI(); }
+            function setDark(v){ document.body.classList.toggle('dark-mode', v); store.set('darkMode', v); updateUI(); }
+
+            let lang = store.get('quizLanguage') || 'indonesian';
+            if (params.has('English')) lang = 'english';
+            if (params.has('Indonesian')) lang = 'indonesian';
+            setLang(lang);
+            setTr(store.get('transliteration') === 'true' || params.has('Transliteration'));
+            setDark(store.get('darkMode') === 'true' || params.has('Dark'));
+
+            langToggle.onclick = () => { closeQuiz(); setLang(isEn() ? 'indonesian' : 'english'); };
+            translitToggle.onclick = () => setTr(translitEls[0]?.style.display !== 'block');
+            darkToggle.onclick = () => setDark(!document.body.classList.contains('dark-mode'));
+            document.getElementById('scrollUp').onclick = () => scrollBy({top:-innerHeight, behavior:'smooth'});
+            document.getElementById('scrollDown').onclick = () => scrollBy({top:innerHeight, behavior:'smooth'});
+            document.getElementById('doubleUpScroll').onclick = () => scrollTo({top:0, behavior:'smooth'});
+            document.getElementById('doubleDownScroll').onclick = () => scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+            document.querySelectorAll('.back-to-top-link').forEach(a => a.onclick = () => scrollTo({top:0, behavior:'smooth'}));
+
+            const jump = id => {
+                if (id === 'about') { openAbout(); return; }
+                const el = active().querySelector('#' + CSS.escape(id)); if (!el) return;
+                const pop = el.closest('.quiz-pop');
+                if (pop) { openQuiz(pop.id.replace('pop-', ''), el); return; }
+                if (el.classList.contains('quiz-launch')) { openQuiz(el.id); return; }
+                closeQuiz(); el.scrollIntoView({behavior:'smooth', block:'start'});
+            };
+            document.querySelectorAll('[data-jump]').forEach(a => a.onclick = () => jump(a.dataset.jump));
+            document.querySelectorAll('.toc-link').forEach(a => a.onclick = () => {
+                document.querySelectorAll('.toc-link').forEach(l => l.classList.toggle('toc-active', l.dataset.target === a.dataset.target));
+                jump(a.dataset.target);
+            });
+            ['en','id'].forEach(sfx => {
+                const box = document.getElementById('toc-'+sfx), input = document.getElementById('toc-search-'+sfx), none = document.getElementById('toc-no-results-'+sfx);
+                document.getElementById('toc-header-'+sfx).onclick = () => box.classList.toggle('toc-open');
+                input.oninput = () => {
+                    const q = input.value.trim().toLowerCase(); let any = false;
+                    box.querySelectorAll('.toc-list li').forEach(li => {
+                        const m = !q || li.textContent.toLowerCase().includes(q) || (li.querySelector('.toc-link').dataset.title||'').toLowerCase().includes(q);
+                        li.classList.toggle('toc-hidden', !m); if (m) any = true;
+                    });
+                    box.querySelectorAll('.toc-group-label').forEach(lbl => { const ul = lbl.nextElementSibling; lbl.style.display = [...ul.children].some(li=>!li.classList.contains('toc-hidden')) ? '' : 'none'; });
+                    none.classList.toggle('toc-visible', !any);
+                };
+            });
+
+            document.querySelectorAll('.about-open').forEach(h => {
+                h.addEventListener('click', openAbout);
+                h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAbout(); } });
+            });
+            document.getElementById('aboutClose').addEventListener('click', closeAbout);
+            aboutOv.addEventListener('click', e => { if (e.target === aboutOv) closeAbout(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !aboutOv.hidden && !document.getElementById('lightbox').classList.contains('open')) closeAbout(); });
+
+            const lb = document.getElementById('lightbox');
+            document.addEventListener('click', e => { const img = e.target.closest('img[data-lightbox]'); if (img) { lb.querySelector('img').src = img.src; lb.classList.add('open'); } });
+            lb.onclick = () => lb.classList.remove('open');
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+            /* ---------- Each quiz is self-contained in one pop-up ---------- */
+            const findQ = id => { for (const qz of QUIZZES) for (const q of qz.questions) if (`${qz.key}-q${q.n}` === id) return { qz, q }; };
+            function openQuiz(key, target) {
+                const pop = active().querySelector('#pop-' + key);
+                if (!pop) return;
+                document.querySelectorAll('.quiz-pop.open').forEach(p => p.classList.remove('open'));
+                pop.classList.add('open'); document.body.classList.add('quiz-open');
+                const bodyEl = pop.querySelector('.quiz-pop-body');
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                else bodyEl.scrollTop = 0;
+                pop.querySelector('[data-close-quiz]').focus({ preventScroll: true });
+            }
+            function closeQuiz() {
+                document.querySelectorAll('.quiz-pop.open').forEach(p => p.classList.remove('open'));
+                document.body.classList.remove('quiz-open');
+            }
+            function revealAnswer(card, picked) {
+                const { q } = findQ(card.id), M = PAGE_META[isEn() ? 'en' : 'id'];
+                const panel = card.querySelector('.ans-inline'), slot = panel.querySelector('.ans-verdict-slot');
+                slot.innerHTML = picked ? (picked === q.answer
+                    ? `<div class="ans-verdict ok">✔ ${M.right}</div>`
+                    : `<div class="ans-verdict no">✘ ${M.wrong} (${picked})</div>`) : '';
+                panel.hidden = false;
+                card.querySelector('[data-answer]').innerHTML = `<i class="fas fa-eye-slash"></i> ${M.hideAnswer}`;
+            }
+            function hideAnswer(card) {
+                const M = PAGE_META[isEn() ? 'en' : 'id'];
+                card.querySelector('.ans-inline').hidden = true;
+                card.querySelectorAll('li[data-pick]').forEach(li => li.classList.remove('correct', 'wrong'));
+                card.querySelector('[data-answer]').innerHTML = `<i class="fas fa-key"></i> ${M.showAnswer}`;
+            }
+            document.addEventListener('click', e => {
+                const opener = e.target.closest('[data-open-quiz]');
+                if (opener) { openQuiz(opener.dataset.openQuiz); return; }
+                if (e.target.closest('[data-close-quiz]') || e.target.classList.contains('quiz-pop')) { closeQuiz(); return; }
+                const pick = e.target.closest('li[data-pick]');
+                if (pick && !e.target.closest('a')) {
+                    const card = pick.closest('.dhikr-card'), { q } = findQ(card.id);
+                    card.querySelectorAll('li[data-pick]').forEach(li => li.classList.remove('correct', 'wrong'));
+                    pick.classList.add(pick.dataset.pick === q.answer ? 'correct' : 'wrong');
+                    card.querySelector(`li[data-pick="${q.answer}"]`).classList.add('correct');
+                    revealAnswer(card, pick.dataset.pick); return;
+                }
+                const btn = e.target.closest('[data-answer]');
+                if (btn) {
+                    const card = btn.closest('.dhikr-card');
+                    if (card.querySelector('.ans-inline').hidden) {
+                        card.querySelector(`li[data-pick="${findQ(card.id).q.answer}"]`).classList.add('correct');
+                        revealAnswer(card);
+                    } else hideAnswer(card);
+                    return;
+                }
+                const all = e.target.closest('[data-key-table]');
+                if (all) {
+                    const wrap = all.nextElementSibling, M = PAGE_META[isEn() ? 'en' : 'id'];
+                    wrap.hidden = !wrap.hidden;
+                    all.innerHTML = wrap.hidden ? `<i class="fas fa-key"></i> ${M.showAllAnswers}` : `<i class="fas fa-eye-slash"></i> ${M.hideAllAnswers}`;
+                }
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && document.querySelector('.quiz-pop.open')
+                    && document.getElementById('pdfPlayer').classList.contains('hidden')
+                    && !document.getElementById('lightbox').classList.contains('open')) closeQuiz();
+                if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li[data-pick]')) { e.preventDefault(); e.target.click(); }
+            });
+
+            /* ---------- Pop-up viewer: all links open on the page, not in a new tab ---------- */
+            (function () {
+                const box = document.getElementById('pdfPlayer'), body = document.getElementById('pdfBody'), ttl = document.getElementById('pdfTitle');
+                const sizeBtn = document.getElementById('pdfSize'), minBtn = document.getElementById('pdfMin'), closeBtn = document.getElementById('pdfClose');
+                const ext = document.getElementById('pdfExt'), hint = document.getElementById('pdfHint');
+                const ICON = {
+                    grow: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                    shrink: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                    min: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+                    restore: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                };
+                // YouTube Error 153 = the embed got no Referer. Always send one, and pass our origin.
+                const HOSTED = /^https?:$/.test(location.protocol);
+                const ORIGIN = HOSTED ? '&origin=' + encodeURIComponent(location.origin) : '';
+                const isYouTube = href => /youtu\.be\/|youtube\.com\//.test(href);
+                // Opened as a local file (file://) there is no origin to send, so YouTube refuses every embed.
+                // In that case play the video in a small pop-up WINDOW instead (same as the donation pop-up in Arrahman_Umrah.html).
+                function openYouTubeWindow(href) {
+                    const w = Math.min(820, screen.availWidth || 820), h = Math.min(520, (screen.availHeight || 800) - 60);
+                    const l = Math.max(0, (screen.availWidth || 1200) - w - 30), t = Math.max(0, ((screen.availHeight || 800) - h) / 2);
+                    const win = window.open(href, 'tadabburVideo', `popup=yes,width=${w},height=${h},left=${l},top=${t}`);
+                    if (win) { win.focus(); return true; }
+                    return false;
+                }
+                const previewUrl = href => {
+                    if (EMBED_MAP[href]) return EMBED_MAP[href];
+                    const y = href.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+                    if (y) return `https://www.youtube.com/embed/${y[1]}?rel=0&playsinline=1${ORIGIN}`;
+                    const pl = href.match(/youtube\.com\/playlist\?list=([\w-]+)/);
+                    if (pl) return `https://www.youtube.com/embed/videoseries?list=${pl[1]}&rel=0&playsinline=1${ORIGIN}`;
+                    const gf = href.match(/docs\.google\.com\/forms\/.*\/viewform/);
+                    if (gf && !/embedded=true/.test(href)) return href + (href.includes('?') ? '&' : '?') + 'embedded=true';
+                    const d = href.match(/\/file\/d\/([^/?]+)/);
+                    if (d) return `https://drive.google.com/file/d/${d[1]}/preview`;
+                    if (/\.pdf($|[?#])/i.test(href)) return 'https://docs.google.com/viewer?embedded=true&url=' + encodeURIComponent(href);
+                    return href;
+                };
+                function labels() {
+                    const L = POPUP_LABELS[isEn() ? 'en' : 'id'];
+                    const large = box.classList.contains('large'), min = box.classList.contains('minimized');
+                    sizeBtn.innerHTML = large ? ICON.shrink : ICON.grow; sizeBtn.title = large ? L.shrink : L.enlarge; sizeBtn.setAttribute('aria-label', sizeBtn.title);
+                    minBtn.innerHTML = min ? ICON.restore : ICON.min; minBtn.title = min ? L.show : L.minimize; minBtn.setAttribute('aria-label', minBtn.title);
+                    closeBtn.title = L.close; closeBtn.setAttribute('aria-label', L.close);
+                    ext.title = L.newTab; ext.setAttribute('aria-label', L.newTab);
+                    hint.textContent = L.hint;
+                }
+                function open(link) {
+                    const src = previewUrl(link.href);
+                    const frame = body.querySelector('iframe');
+                    if (!frame || frame.dataset.src !== src) {
+                        body.innerHTML = `<iframe src="${src}" data-src="${src}" title="${esc(link.textContent.trim())}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+                    }
+                    ext.href = link.href;
+                    ttl.textContent = link.dataset.viewerTitle || link.textContent.trim() || link.href;
+                    hint.style.display = /youtube/.test(src) ? 'none' : '';
+                    box.classList.remove('hidden', 'minimized');
+                    if (!/youtube/.test(src) && window.innerWidth > 700) box.classList.add('large');
+                    labels();
+                }
+                // Every external link on the page (present or future) opens in the pop-up
+                document.addEventListener('click', e => {
+                    const a = e.target.closest('a[href]');
+                    if (!a || a.id === 'pdfExt' || a.hasAttribute('data-no-popup')) return;
+                    if (!/^https?:/i.test(a.href) || a.getAttribute('href').startsWith('#')) return;
+                    if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // modifier-click still opens a tab
+                    if (!HOSTED && isYouTube(a.href)) {
+                        if (openYouTubeWindow(a.href)) e.preventDefault();   // pop-ups blocked → normal link opens
+                        return;
+                    }
+                    e.preventDefault(); open(a);
+                });
+                sizeBtn.addEventListener('click', () => { box.classList.remove('minimized'); box.classList.toggle('large'); labels(); });
+                minBtn.addEventListener('click', () => { box.classList.remove('large'); box.classList.toggle('minimized'); labels(); });
+                closeBtn.addEventListener('click', () => { body.innerHTML = ''; box.classList.add('hidden'); box.classList.remove('minimized', 'large'); });
+                document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.classList.contains('hidden')) closeBtn.click(); });
+                langToggle.addEventListener('click', () => setTimeout(labels, 0));
+                labels();
+            })();
+
+            // URL options: ?51:56  ?kuis1  ?kuis2  ?sesi1  ?sesi2  ?ayat  ?Poster  ?QA
+            for (const key of params.keys()) {
+                let el = null;
+                if (/^\d+:\d+(-\d+)?$/.test(key)) el = active().querySelector(`#v-${CSS.escape(key)}`) || active().querySelector(`[data-ref="${key}"]`);
+                else if (/^(kuis[12]|ayat)$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
+                else if (/^sesi\d+$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
+                else if (/^(poster|about)$/i.test(key)) { openAbout(); break; }
+                else if (key.toUpperCase() === 'QA') el = active().querySelector('#qa');
+                if (el) {
+                    const pop = el.closest('.quiz-pop');
+                    if (pop) openQuiz(pop.id.replace('pop-', ''), el);
+                    else if (el.classList.contains('quiz-launch')) openQuiz(el.id);
+                    else setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 300);
+                    break;
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
