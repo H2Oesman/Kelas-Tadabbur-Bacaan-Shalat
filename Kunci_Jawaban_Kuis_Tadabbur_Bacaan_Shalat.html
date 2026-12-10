@@ -651,6 +651,13 @@
             .scroll-arrow.up, .scroll-arrow-double.up-double { top: 108px; }
             .scroll-arrow svg, .scroll-arrow-double svg { width: 12px; height: 12px; }
         }
+        /* ---- Pop-up close (X): bright yellow & blinking, same as Arrahman_Umrah.html / index.html ---- */
+        [data-close-quiz], #pdfClose { background: #FFE600 !important; color: #111 !important; border: none !important; width: 32px !important; height: 32px !important; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; animation: x-yellow-blink 1s ease-in-out infinite; }
+        [data-close-quiz] svg, #pdfClose svg { width: 70% !important; height: 70% !important; }
+        [data-close-quiz] path, #pdfClose path { stroke-width: 3; }
+        [data-close-quiz]:hover, [data-close-quiz]:focus-visible, #pdfClose:hover, #pdfClose:focus-visible { animation: none; opacity: 1; background: #FFF176 !important; }
+        @media (prefers-reduced-motion: reduce) { [data-close-quiz], #pdfClose { animation: none; } }
+        .quiz-dialog > .pdf-bar { position: sticky; top: 0; z-index: 2; }
     </style>
 </head>
 <body>
