@@ -504,6 +504,13 @@ const QA = [
         q_en: "The virtue of answering the adhan is for an adhan heard live. What about those of us abroad who only hear it from a phone or an adhan clock at home?",
         a_id: "Sebaiknya sering hadir di masjid untuk mendapatkan keutamaan menjawab adzan. Ada kaidah umum “al-ajru ma‘a qadril-masyaqqah” — besarnya pahala sesuai besarnya kesulitan; di negeri minoritas Muslim kesempatan mendengar adzan lebih sulit didapat. Adzan juga tidak hanya di masjid: jika rumah jauh dari masjid, boleh mengumandangkan adzan di rumah untuk shalat berjamaah bersama keluarga, dan tetap mendapat keutamaan mendengar dan menjawab adzan.",
         a_en: "Try to attend the masjid often to gain the virtue of answering the adhan. There is a general maxim, “the reward is according to the hardship”; in Muslim-minority countries the chance to hear the adhan is harder to come by. The adhan is also not limited to the masjid: if you live far from one, you may call the adhan at home and pray in congregation with your family, and you still gain the virtue of hearing and answering it."
+    },
+    {
+        id: "qa3",
+        q_id: "Maaf, saya ada kebingungan dalam menerima info tentang waktu syuruq dan awal Dhuha. Dari satu sumber, ada info tentang waktu terbit, lalu ±15 menit kemudian syuruq/Dhuha. Shalat syuruqnya pada jam berapa?",
+        q_en: "I'm confused about the times of syurūq and the start of Ḍuḥā. One source gives the sunrise time, then syurūq/Ḍuḥā about 15 minutes later. At what time is the syurūq prayer?",
+        a_id: "Syuruq = waktu terbit matahari, dan waktu syuruq adalah waktu terlarang shalat. Waktu-waktu terlarang shalat adalah: saat syuruq (matahari terbit), saat matahari di atas kepala, dan saat cahaya matahari menguning menjelang Maghrib. Shalat sunnah syuruq atau shalat Dhuha awal dilaksanakan sekitar 10–15 menit setelah waktu syuruq — ikuti jadwal shalat setempat. Adapun shalat sunnah mutlak adalah shalat sunnah 2 rakaat yang bisa dilakukan kapan saja, di luar waktu-waktu terlarang tersebut.",
+        a_en: "Syurūq means sunrise, and the time of sunrise is a time when prayer is forbidden. The forbidden times are: at sunrise, when the sun is directly overhead, and when the sunlight turns yellow before Maghrib. The syurūq prayer, i.e. early Ḍuḥā, is prayed about 10–15 minutes after sunrise — follow your local prayer timetable. As for a general voluntary prayer (sunnah muṭlaqah), it is 2 rak‘ahs that may be prayed at any time outside those forbidden times."
     }
 ];
 
