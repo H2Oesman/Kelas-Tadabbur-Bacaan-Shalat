@@ -834,12 +834,20 @@
             function setTr(v){ translitEls.forEach(e=>e.style.display=v?'block':'none'); store.set('transliteration', v); updateUI(); }
             function setDark(v){ document.body.classList.toggle('dark-mode', v); store.set('darkMode', v); updateUI(); }
 
+            /* ---------- Page-address options (case doesn't matter, combine with &) ----------
+               ?English          open in English
+               ?Indonesian       open in Bahasa Indonesia (wins if both are given)
+               ?Transliteration  show transliteration
+               ?Dark             dark mode
+               …plus a place to open: ?kuis1  ?kuis2  ?sesi1  ?sesi2  ?ayat  ?51:56  ?QA  ?Poster
+               e.g. https://…/Kunci_Jawaban_Kuis_Tadabbur_Bacaan_Shalat.html?English&Dark&kuis2 */
+            const hasParam = n => [...params.keys()].some(k => k.trim().toLowerCase() === n);
             let lang = store.get('quizLanguage') || 'indonesian';
-            if (params.has('English')) lang = 'english';
-            if (params.has('Indonesian')) lang = 'indonesian';
+            if (hasParam('english')) lang = 'english';
+            if (hasParam('indonesian')) lang = 'indonesian';
             setLang(lang);
-            setTr(store.get('transliteration') === 'true' || params.has('Transliteration'));
-            setDark(store.get('darkMode') === 'true' || params.has('Dark'));
+            setTr(store.get('transliteration') === 'true' || hasParam('transliteration'));
+            setDark(store.get('darkMode') === 'true' || hasParam('dark'));
 
             langToggle.onclick = () => { closeQuiz(); setLang(isEn() ? 'indonesian' : 'english'); };
             translitToggle.onclick = () => setTr(translitEls[0]?.style.display !== 'block');
