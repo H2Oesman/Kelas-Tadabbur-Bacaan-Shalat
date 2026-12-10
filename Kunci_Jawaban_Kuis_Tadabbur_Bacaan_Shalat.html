@@ -630,6 +630,27 @@
             .container { padding: 12px 12px; }
             .bismillah { font-size: 30px; }
         }
+        /* ---- Scroll arrows: same layout as Arrahman_Umrah.html, smaller ---- */
+        .scroll-arrow, .scroll-arrow-double { width: 24px; height: 24px; left: auto; right: auto; z-index: 1150; border: 1px solid var(--verse-border); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+        .scroll-arrow { left: 12px; }
+        .scroll-arrow-double { right: 12px; }
+        .scroll-arrow.up, .scroll-arrow-double.up-double { top: 200px; bottom: auto; }
+        .scroll-arrow.down, .scroll-arrow-double.down-double { top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+        .scroll-arrow svg, .scroll-arrow-double svg { width: 13px; height: 13px; display: block; }
+        @keyframes arrow-bob-up { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes arrow-bob-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+        .scroll-arrow.up > *, .scroll-arrow-double.up-double > * { animation: arrow-bob-up 1.4s ease-in-out infinite; }
+        .scroll-arrow.down > *, .scroll-arrow-double.down-double > * { animation: arrow-bob-down 1.4s ease-in-out infinite; }
+        .scroll-arrow-double > * { animation-delay: 0.35s !important; }
+        .scroll-arrow:hover > *, .scroll-arrow-double:hover > * { animation-duration: 0.7s; }
+        @media (prefers-reduced-motion: reduce) { .scroll-arrow > *, .scroll-arrow-double > * { animation: none !important; } }
+        @media print { .scroll-arrow, .scroll-arrow-double { display: none !important; } }
+        @media (max-width: 700px) {
+            .scroll-arrow, .scroll-arrow-double { width: 22px; height: 22px; }
+            .scroll-arrow { left: 4px; } .scroll-arrow-double { right: 4px; }
+            .scroll-arrow.up, .scroll-arrow-double.up-double { top: 108px; }
+            .scroll-arrow svg, .scroll-arrow-double svg { width: 12px; height: 12px; }
+        }
     </style>
 </head>
 <body>
@@ -638,10 +659,11 @@
     <div id="languageToggle" class="language-toggle"><i class="fas fa-flag"></i> 🇬🇧 English</div>
     <div id="transliterationToggle" class="transliteration-toggle"><i class="fas fa-language"></i> Tampilkan Transliterasi</div>
     <div id="darkModeToggle" class="dark-mode-toggle"><i class="fas fa-moon"></i> Mode Gelap</div>
-    <div id="scrollUp" class="scroll-arrow up"><i class="fas fa-chevron-up"></i></div>
-    <div id="scrollDown" class="scroll-arrow down"><i class="fas fa-chevron-down"></i></div>
-    <div id="doubleUpScroll" class="scroll-arrow-double up-double"><i class="fas fa-angles-up"></i></div>
-    <div id="doubleDownScroll" class="scroll-arrow-double down-double"><i class="fas fa-angles-down"></i></div>
+    <!-- Scroll arrows (as in Arrahman_Umrah.html): left = one screen up/down, right = top/bottom -->
+    <div id="scrollUp" class="scroll-arrow up" role="button" tabindex="0" aria-label="Scroll up" title="Naik satu layar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="scrollDown" class="scroll-arrow down" role="button" tabindex="0" aria-label="Scroll down" title="Turun satu layar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="doubleUpScroll" class="scroll-arrow-double up-double" role="button" tabindex="0" aria-label="Go to top" title="Ke paling atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Go to bottom" title="Ke paling bawah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
     <div class="container">
         <div class="bismillah">﷽</div>
@@ -914,10 +936,28 @@
             langToggle.onclick = () => { closeQuiz(); setLang(isEn() ? 'indonesian' : 'english'); };
             translitToggle.onclick = () => setTr(translitEls[0]?.style.display !== 'block');
             darkToggle.onclick = () => setDark(!document.body.classList.contains('dark-mode'));
-            document.getElementById('scrollUp').onclick = () => scrollBy({top:-innerHeight, behavior:'smooth'});
-            document.getElementById('scrollDown').onclick = () => scrollBy({top:innerHeight, behavior:'smooth'});
-            document.getElementById('doubleUpScroll').onclick = () => scrollTo({top:0, behavior:'smooth'});
-            document.getElementById('doubleDownScroll').onclick = () => scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+            /* Scroll arrows: scroll whatever is open — a kuis/ayat/Q&A pop-up, the About pop-up, or the page */
+            function scroller() {
+                const about = document.getElementById('aboutOverlay');
+                if (about && !about.hidden) return about.querySelector('.about-win');
+                const pop = document.querySelector('.quiz-pop.open .quiz-pop-body');
+                return pop || null;   // null = the page itself
+            }
+            function scrollStep(dir) {
+                const el = scroller(), h = el ? el.clientHeight * 0.85 : innerHeight * 0.85;
+                (el || window).scrollBy({ top: dir * h, behavior: 'smooth' });
+            }
+            function scrollEnd(toBottom) {
+                const el = scroller();
+                const top = toBottom ? (el ? el.scrollHeight : document.documentElement.scrollHeight) : 0;
+                (el || window).scrollTo({ top, behavior: 'smooth' });
+            }
+            const arrowActions = { scrollUp: () => scrollStep(-1), scrollDown: () => scrollStep(1), doubleUpScroll: () => scrollEnd(false), doubleDownScroll: () => scrollEnd(true) };
+            Object.entries(arrowActions).forEach(([id, fn]) => {
+                const el = document.getElementById(id);
+                el.onclick = fn;
+                el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+            });
             document.querySelectorAll('.back-to-top-link').forEach(a => a.onclick = () => scrollTo({top:0, behavior:'smooth'}));
 
             const jump = id => {
