@@ -658,6 +658,28 @@
         [data-close-quiz]:hover, [data-close-quiz]:focus-visible, #pdfClose:hover, #pdfClose:focus-visible { animation: none; opacity: 1; background: #FFF176 !important; }
         @media (prefers-reduced-motion: reduce) { [data-close-quiz], #pdfClose { animation: none; } }
         .quiz-dialog > .pdf-bar { position: sticky; top: 0; z-index: 2; }
+        /* ---- Small scroll arrows inside each pop-up (kuis, ayat, Q&A) ---- */
+        .quiz-dialog { position: relative; }
+        .pop-arrows { position: absolute; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+        .pop-arrows.left { left: 6px; }
+        .pop-arrows.right { right: 6px; }
+        .pop-arrows button { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--verse-border); background: var(--arrow-bg); color: var(--arrow-text); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.18); opacity: .85; }
+        .pop-arrows button:hover, .pop-arrows button:focus-visible { opacity: 1; background: var(--link-color); color: #fff; outline: none; }
+        .pop-arrows svg { width: 12px; height: 12px; display: block; }
+        .pop-arrows [data-pa="up"] svg, .pop-arrows [data-pa="top"] svg { animation: arrow-bob-up 1.4s ease-in-out infinite; }
+        .pop-arrows [data-pa="down"] svg, .pop-arrows [data-pa="bottom"] svg { animation: arrow-bob-down 1.4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .pop-arrows svg { animation: none !important; } }
+        .quiz-pop-body { padding-left: 34px; padding-right: 34px; }
+        /* the page's own arrows step aside while a pop-up with its own arrows is open */
+        body.quiz-open .scroll-arrow, body.quiz-open .scroll-arrow-double { display: none; }
+        @media (max-width: 700px) {
+            .pop-arrows { gap: 6px; }
+            .pop-arrows.left { left: 3px; } .pop-arrows.right { right: 3px; }
+            .pop-arrows button { width: 20px; height: 20px; }
+            .quiz-pop-body { padding-left: 27px; padding-right: 27px; }
+        }
+        .pop-arrows [data-pa="prev"], .pop-arrows [data-pa="next"] { background: var(--link-color); color: #fff; opacity: 1; }
+        .card-flash { box-shadow: 0 0 0 3px var(--link-color) !important; transition: box-shadow .3s; }
     </style>
 </head>
 <body>
@@ -1006,6 +1028,60 @@
             document.addEventListener('click', e => { const img = e.target.closest('img[data-lightbox]'); if (img) { lb.querySelector('img').src = img.src; lb.classList.add('open'); } });
             lb.onclick = () => lb.classList.remove('open');
             document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+            /* ---------- ◀ ▶ previous / next question (or ayah / Q&A item) inside a pop-up ---------- */
+            function stepCard(body, dir) {
+                const cards = [...body.querySelectorAll(':scope > .dhikr-card, :scope .dhikr-card[id]')].filter((c, i, a) => a.indexOf(c) === i && c.offsetParent);
+                if (!cards.length) return;
+                const top = body.getBoundingClientRect().top;
+                // the card currently at the top of the pop-up
+                let cur = cards.findIndex(c => c.getBoundingClientRect().bottom > top + 40);
+                if (cur < 0) cur = cards.length - 1;
+                const atTop = Math.abs(cards[cur].getBoundingClientRect().top - top) < 30;
+                let target = dir > 0 ? (atTop ? cur + 1 : (cards[cur].getBoundingClientRect().top > top ? cur : cur + 1)) : (atTop ? cur - 1 : cur);
+                if (dir > 0 && cards[cur].getBoundingClientRect().top > top + 30) target = cur;
+                target = Math.max(0, Math.min(cards.length - 1, target));
+                body.scrollTo({ top: body.scrollTop + cards[target].getBoundingClientRect().top - top - 8, behavior: 'smooth' });
+                cards[target].classList.add('card-flash'); setTimeout(() => cards[target].classList.remove('card-flash'), 900);
+            }
+            // ← / → keys do the same while a pop-up is open
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                if (/input|textarea|select/i.test(e.target.tagName)) return;
+                const body = document.querySelector('.quiz-pop.open .quiz-pop-body');
+                if (!body || !document.getElementById('pdfPlayer').classList.contains('hidden')) return;
+                e.preventDefault(); stepCard(body, e.key === 'ArrowRight' ? 1 : -1);
+            });
+
+            /* ---------- Small arrows inside each pop-up ---------- */
+            (function () {
+                const ic = {
+                    top:    '<path d="M6 12l6-6 6 6M6 19l6-6 6 6"/>',
+                    up:     '<path d="M6 15l6-6 6 6"/>',
+                    down:   '<path d="M6 9l6 6 6-6"/>',
+                    bottom: '<path d="M6 5l6 6 6-6M6 12l6 6 6-6"/>',
+                    prev:   '<path d="M15 6l-6 6 6 6"/>',
+                    next:   '<path d="M9 6l6 6-6 6"/>'
+                };
+                const lbl = { top: ['Ke paling atas','Go to top'], up: ['Naik satu layar','Scroll up'], down: ['Turun satu layar','Scroll down'], bottom: ['Ke paling bawah','Go to bottom'], prev: ['Soal sebelumnya','Previous question'], next: ['Soal berikutnya','Next question'] };
+                document.querySelectorAll('.quiz-dialog').forEach(d => {
+                    const en = !!d.closest('#english-content');
+                    const btn = k => `<button type="button" data-pa="${k}" title="${lbl[k][en?1:0]}" aria-label="${lbl[k][en?1:0]}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></button>`;
+                    // Same layout as the page: left = one screen up/down, right = top/bottom
+                    [['left', ['up','prev','down']], ['right', ['top','next','bottom']]].forEach(([side, keys]) => {
+                        const box = document.createElement('div'); box.className = 'pop-arrows ' + side;
+                        box.innerHTML = keys.map(btn).join('');
+                        d.appendChild(box);
+                    });
+                });
+                document.addEventListener('click', e => {
+                    const b = e.target.closest('.pop-arrows [data-pa]'); if (!b) return;
+                    const body = b.closest('.quiz-dialog').querySelector('.quiz-pop-body'), k = b.dataset.pa;
+                    if (k === 'prev' || k === 'next') { stepCard(body, k === 'next' ? 1 : -1); return; }
+                    if (k === 'up' || k === 'down') body.scrollBy({ top: (k === 'up' ? -1 : 1) * body.clientHeight * 0.85, behavior: 'smooth' });
+                    else body.scrollTo({ top: k === 'top' ? 0 : body.scrollHeight, behavior: 'smooth' });
+                });
+            })();
 
             /* ---------- Each quiz is self-contained in one pop-up ---------- */
             const findQ = id => { for (const qz of QUIZZES) for (const q of qz.questions) if (`${qz.key}-q${q.n}` === id) return { qz, q }; };
