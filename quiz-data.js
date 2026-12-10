@@ -7,7 +7,7 @@
 /* ---------- Page meta ---------- */
 const PAGE_META = {
     en: {
-        title: "Tadabbur of the Prayer Recitations — Quiz Answer Key",
+        title: "Tadabbur of the Prayer Recitations",
         subtitle: "Class 2 (Angkatan 2) · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Table of Contents",
         tocClickable: "(Clickable)",
@@ -40,7 +40,7 @@ const PAGE_META = {
         note: "Tap an option to check it, or use the “Show answer” button. Answers are drawn from the class materials (slides, summary infographic and syllabus). The Arabic of every ayah was checked against the Uthmani mushaf. Hadith references were checked; where scholars differ on a grading, that difference is noted. Please ask the Ustadz about anything unclear."
     },
     id: {
-        title: "Tadabbur Bacaan Shalat — Kunci Jawaban Kuis",
+        title: "Tadabbur Bacaan Shalat",
         subtitle: "Angkatan 2 · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Daftar Isi",
         tocClickable: "(Bisa diklik)",
