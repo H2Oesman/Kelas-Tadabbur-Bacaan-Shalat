@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Kunci Jawaban Kuis — Tadabbur Bacaan Shalat</title>
+    <title>Tadabbur Bacaan Shalat</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
@@ -576,6 +576,18 @@
             h1.surah-title { font-size: 18px; }
             .subtitle { font-size: .72rem; }
         }
+        /* ---- Compact launcher cards (Kuis 1, Kuis 2, Ayat, Tanya Jawab) ---- */
+        .dhikr-card.quiz-launch { padding: 10px 16px; margin: 10px 0; border-radius: 14px; }
+        .quiz-launch .theme-title { font-size: 1rem; margin-bottom: 2px; }
+        .dhikr-card.quiz-launch { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+        .quiz-launch .theme-title { grid-column: 1; }
+        .quiz-launch .small { grid-column: 1; font-size: .8rem; margin: 0; }
+        .quiz-launch .ans-btn { grid-column: 2; grid-row: 1 / span 2; padding: 5px 14px; font-size: .8rem; margin: 0; white-space: nowrap; }
+        .toc-box { margin-bottom: 12px; }
+        @media (max-width: 700px) {
+            .dhikr-card.quiz-launch { padding: 8px 12px; margin: 8px 0; }
+            .quiz-launch .theme-title { font-size: .92rem; }
+        }
     </style>
 </head>
 <body>
@@ -621,7 +633,7 @@
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js"></script>
+    <script src="quiz-data.js?v=20261209b"></script>
     <script>
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
