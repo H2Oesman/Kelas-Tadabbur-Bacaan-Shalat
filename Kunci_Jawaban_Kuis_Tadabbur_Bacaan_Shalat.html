@@ -706,6 +706,17 @@
         }
         .pop-arrows [data-pa="prev"], .pop-arrows [data-pa="next"] { background: var(--link-color); color: #fff; opacity: 1; }
         .card-flash { box-shadow: 0 0 0 3px var(--link-color) !important; transition: box-shadow .3s; }
+        /* ---- "Daftar Isi: Klik di sini dulu" ---- */
+        .toc-title { flex-wrap: wrap; gap: 4px; }
+        .toc-clickable-tag { margin-left: 2px; opacity: 1; font-style: normal; font-weight: 700; font-size: .85em; color: var(--link-color); animation: toc-hint-blink 1.6s ease-in-out infinite; }
+        .toc-box.toc-open .toc-clickable-tag { animation: none; opacity: .6; }
+        @keyframes toc-hint-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+        @media (prefers-reduced-motion: reduce) { .toc-clickable-tag { animation: none; } }
+        /* ---- "Submit Quiz w/ Google Form": opens in a new tab, blinking ---- */
+        .quiz-links a.submit-quiz { background: #FFE600; color: #111; font-weight: 700; animation: submit-blink 1.2s ease-in-out infinite; text-decoration: none; }
+        .quiz-links a.submit-quiz:hover, .quiz-links a.submit-quiz:focus-visible { animation: none; background: #FFF176; opacity: 1; }
+        @keyframes submit-blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(255,230,0,0.55); } 50% { opacity: .45; box-shadow: 0 0 0 0 rgba(255,230,0,0); } }
+        @media (prefers-reduced-motion: reduce) { .quiz-links a.submit-quiz { animation: none; } }
     </style>
 </head>
 <body>
@@ -752,7 +763,7 @@
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js?v=20261209d"></script>
+    <script src="quiz-data.js?v=20261210c"></script>
     <script>
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
@@ -847,7 +858,7 @@
                             <button type="button" data-close-quiz title="${M.closeWord}" aria-label="${M.closeWord}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
                         <div class="quiz-pop-body">
                         <div class="quiz-links">
-                            <a href="${qz.link}" target="_blank" data-viewer-title="${esc(qz[lang].title)}"><i class="fas fa-file-pen"></i> Google Form</a>
+                            <a href="${qz.link}" target="_blank" rel="noopener" data-no-popup class="submit-quiz"><i class="fas fa-file-pen"></i> ${M.submitQuiz}</a>
                             <a href="${qz.recording}" target="_blank"><i class="fab fa-youtube"></i> ${lang==='en'?'Recording':'Rekaman'}</a>
                         </div>
                         ${SESSIONS.filter(se => se.quiz === qz.key).map(se => mediaHtml(se, lang)).join('')}
@@ -904,7 +915,7 @@
                     <div class="subtitle">${esc(M.subtitle)}</div>
                     <nav class="toc-box" id="toc-${sfx}">
                         <div class="toc-header" id="toc-header-${sfx}">
-                            <div class="toc-title"><i class="fas fa-list"></i> ${M.tocTitle} <span class="toc-clickable-tag">${M.tocClickable}</span></div>
+                            <div class="toc-title"><i class="fas fa-list"></i> ${M.tocTitle}: <span class="toc-clickable-tag">${M.tocClickable}</span></div>
                             <i class="fas fa-chevron-down toc-chevron"></i>
                         </div>
                         <div class="toc-content">
