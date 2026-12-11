@@ -11,6 +11,7 @@ const PAGE_META = {
         subtitle: "Class 2 (Angkatan 2) · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Table of Contents",
         tocClickable: "Click here first",
+        pageAbbr: "pg.",
         submitQuiz: "Submit Quiz w/ Google Form",
         tocSearch: "Search by word or surah:ayah…",
         tocNoResults: "No matching entries.",
@@ -45,6 +46,7 @@ const PAGE_META = {
         subtitle: "Angkatan 2 · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Daftar Isi",
         tocClickable: "Klik di sini dulu",
+        pageAbbr: "hal.",
         submitQuiz: "Kirim Jawaban Kuis via Google Form",
         tocSearch: "Cari kata atau surah:ayat…",
         tocNoResults: "Tidak ada hasil.",
@@ -111,6 +113,7 @@ const POPUP_LABELS = {
 const TRANSLATION_CREDIT = { en: "Translation: Saheeh International", id: "Terjemah: Kementerian Agama RI" };
 const VERSES = {
     "51:56": {
+        page: 523,   // Mushaf Madinah (604 pages)
         surah: "Adz-Dzariyat", excerpt: false,
         arabic: "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ ﴿٥٦﴾",
         translit: "Wa mā khalaqtul-jinna wal-insa illā liya‘budūn.",
@@ -118,6 +121,7 @@ const VERSES = {
         id: "\"Dan Aku tidak menciptakan jin dan manusia melainkan supaya mereka mengabdi kepada-Ku.\""
     },
     "67:2": {
+        page: 562,   // Mushaf Madinah (604 pages)
         surah: "Al-Mulk", excerpt: false,
         arabic: "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ ﴿٢﴾",
         translit: "Alladhī khalaqal-mawta wal-ḥayāta liyabluwakum ayyukum aḥsanu ‘amalā, wa huwal-‘Azīzul-Ghafūr.",
@@ -125,6 +129,7 @@ const VERSES = {
         id: "\"Yang menjadikan mati dan hidup, supaya Dia menguji kamu, siapa di antara kamu yang lebih baik amalnya. Dan Dia Maha Perkasa lagi Maha Pengampun.\""
     },
     "2:31": {
+        page: 6,   // Mushaf Madinah (604 pages)
         surah: "Al-Baqarah", excerpt: false,
         arabic: "وَعَلَّمَ ءَادَمَ ٱلْأَسْمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى ٱلْمَلَٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِى بِأَسْمَآءِ هَٰٓؤُلَآءِ إِن كُنتُمْ صَٰدِقِينَ ﴿٣١﴾",
         translit: "Wa ‘allama Ādamal-asmā'a kullahā thumma ‘araḍahum ‘alal-malā'ikati faqāla anbi'ūnī bi-asmā'i hā'ulā'i in kuntum ṣādiqīn.",
@@ -132,6 +137,7 @@ const VERSES = {
         id: "\"Dan Dia mengajarkan kepada Adam nama-nama (benda-benda) seluruhnya, kemudian mengemukakannya kepada para malaikat lalu berfirman: 'Sebutkanlah kepada-Ku nama benda-benda itu jika kamu memang orang-orang yang benar!'\""
     },
     "96:1-5": {
+        page: 597,   // Mushaf Madinah (604 pages)
         surah: "Al-'Alaq", excerpt: false,
         arabic: "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ ﴿١﴾ خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ ﴿٢﴾ ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ ﴿٣﴾ ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ ﴿٤﴾ عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ ﴿٥﴾",
         translit: "Iqra' bismi Rabbikal-ladhī khalaq. Khalaqal-insāna min ‘alaq. Iqra' wa Rabbukal-akram. Alladhī ‘allama bil-qalam. ‘Allamal-insāna mā lam ya‘lam.",
@@ -139,6 +145,7 @@ const VERSES = {
         id: "\"Bacalah dengan (menyebut) nama Tuhanmu Yang menciptakan, Dia telah menciptakan manusia dari segumpal darah. Bacalah, dan Tuhanmulah Yang Maha Pemurah, Yang mengajar (manusia) dengan perantaran kalam, Dia mengajar kepada manusia apa yang tidak diketahuinya.\""
     },
     "19:59": {
+        page: 309,   // Mushaf Madinah (604 pages)
         surah: "Maryam", excerpt: false,
         arabic: "۞ فَخَلَفَ مِنۢ بَعْدِهِمْ خَلْفٌ أَضَاعُوا۟ ٱلصَّلَوٰةَ وَٱتَّبَعُوا۟ ٱلشَّهَوَٰتِ ۖ فَسَوْفَ يَلْقَوْنَ غَيًّا ﴿٥٩﴾",
         translit: "Fa khalafa min ba‘dihim khalfun aḍā‘uṣ-ṣalāta wattaba‘ush-shahawāti fa sawfa yalqawna ghayyā.",
@@ -146,6 +153,7 @@ const VERSES = {
         id: "\"Maka datanglah sesudah mereka, pengganti (yang jelek) yang menyia-nyiakan shalat dan memperturutkan hawa nafsunya, maka mereka kelak akan menemui kesesatan.\""
     },
     "2:238": {
+        page: 39,   // Mushaf Madinah (604 pages)
         surah: "Al-Baqarah", excerpt: false,
         arabic: "حَٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ قَٰنِتِينَ ﴿٢٣٨﴾",
         translit: "Ḥāfiẓū ‘alaṣ-ṣalawāti waṣ-ṣalātil-wusṭā wa qūmū lillāhi qānitīn.",
@@ -157,6 +165,7 @@ const VERSES = {
         }
     },
     "5:6": {
+        page: 108,   // Mushaf Madinah (604 pages)
         surah: "Al-Ma'idah", excerpt: true,
         arabic: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قُمْتُمْ إِلَى ٱلصَّلَوٰةِ فَٱغْسِلُوا۟ وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى ٱلْمَرَافِقِ وَٱمْسَحُوا۟ بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى ٱلْكَعْبَيْنِ ۚ …",
         translit: "Yā ayyuhal-ladhīna āmanū idhā qumtum ilaṣ-ṣalāti faghsilū wujūhakum wa aydiyakum ilal-marāfiqi wamsaḥū biru'ūsikum wa arjulakum ilal-ka‘bayn…",

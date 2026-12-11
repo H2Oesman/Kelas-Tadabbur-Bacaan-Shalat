@@ -719,6 +719,8 @@
         @media (prefers-reduced-motion: reduce) { .quiz-links a.submit-quiz { animation: none; } }
         .quiz-links a.submit-quiz { font-size: .78rem; padding: 3px 10px; }
         @media (max-width: 700px) { .quiz-links a.submit-quiz { font-size: .72rem; padding: 3px 9px; } }
+        .mushaf-page { font-size: .8em; opacity: .75; margin-left: 4px; white-space: nowrap; }
+        .mushaf-page::before { content: "· "; }
     </style>
 </head>
 <body>
@@ -765,7 +767,7 @@
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js?v=20261210d"></script>
+    <script src="quiz-data.js?v=20261211a"></script>
     <script>
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
@@ -778,14 +780,16 @@
                 return url;
             }
             let LANG_NOW = 'id';
-            const qLink = ref => `<a href="${quranUrl(ref, LANG_NOW)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${VERSES[ref] ? VERSES[ref].surah + ' ' : ''}${ref}">${ref}</a>`;
+            // Mushaf Madinah page number: "hal. 523" (Indonesian) / "pg. 523" (English)
+            const pageTag = (ref, lang) => (VERSES[ref] && VERSES[ref].page) ? `<span class="mushaf-page" title="Mushaf Madinah">${PAGE_META[lang].pageAbbr} ${VERSES[ref].page}</span>` : '';
+            const qLink = ref => `<a href="${quranUrl(ref, LANG_NOW)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${VERSES[ref] ? VERSES[ref].surah + ' ' : ''}${ref}">${ref}</a>${pageTag(ref, LANG_NOW)}`;
 
             function verseHtml(ref, lang) {
                 const v = VERSES[ref]; if (!v) return '';
                 return `<div class="verse-block">
                     <div class="arabic-quran" data-ref="${ref}">${v.arabic}</div>
                     <div class="transliteration">${esc(v.translit)}</div>
-                    <div class="translation">${esc(v[lang])} <a href="${quranUrl(ref, lang)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${v.surah} ${ref}">(${lang==='en'?"Qur'an":'QS.'} ${v.surah} ${ref})</a><div class="ref-line">${TRANSLATION_CREDIT[lang]}</div></div>
+                    <div class="translation">${esc(v[lang])} <a href="${quranUrl(ref, lang)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${v.surah} ${ref}">(${lang==='en'?"Qur'an":'QS.'} ${v.surah} ${ref})</a>${pageTag(ref, lang)}<div class="ref-line">${TRANSLATION_CREDIT[lang]}</div></div>
                     ${v.note ? `<div class="verse-note"><i class="fas fa-lightbulb"></i> ${v.note[lang]}</div>` : ''}
                 </div>`;
             }
