@@ -765,7 +765,7 @@
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js?v=20261210c"></script>
+    <script src="quiz-data.js?v=20261210d"></script>
     <script>
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
@@ -1213,7 +1213,6 @@
                     return false;
                 }
                 const previewUrl = href => {
-                    if (EMBED_MAP[href]) return EMBED_MAP[href];
                     const y = href.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
                     if (y) return `https://www.youtube.com/embed/${y[1]}?rel=0&playsinline=1${ORIGIN}`;
                     const pl = href.match(/youtube\.com\/playlist\?list=([\w-]+)/);
@@ -1250,7 +1249,17 @@
                 // Every external link on the page (present or future) opens in the pop-up
                 document.addEventListener('click', e => {
                     const a = e.target.closest('a[href]');
-                    if (!a || a.id === 'pdfExt' || a.hasAttribute('data-no-popup')) return;
+                    if (!a || a.id === 'pdfExt') return;
+                    // Google Forms (and anything marked data-no-popup) never open in the pop-up: always a new tab
+                    if (a.hasAttribute('data-no-popup') || /forms\.gle\/|docs\.google\.com\/forms\//i.test(a.href)) {
+                        if (/forms\.gle\/|docs\.google\.com\/forms\//i.test(a.href)) {
+                            e.preventDefault();
+                            const w = window.open(a.href, '_blank');
+                            if (w) { try { w.opener = null; } catch (err) {} }
+                            else location.href = a.href;   // new tab blocked (some in-app browsers): open it here instead
+                        }
+                        return;
+                    }
                     if (!/^https?:/i.test(a.href) || a.getAttribute('href').startsWith('#')) return;
                     if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // modifier-click still opens a tab
                     if (!HOSTED && isYouTube(a.href)) {
