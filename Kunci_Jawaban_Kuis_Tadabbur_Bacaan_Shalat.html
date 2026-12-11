@@ -717,6 +717,8 @@
         .quiz-links a.submit-quiz:hover, .quiz-links a.submit-quiz:focus-visible { animation: none; background: #FFF176; opacity: 1; }
         @keyframes submit-blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(255,230,0,0.55); } 50% { opacity: .45; box-shadow: 0 0 0 0 rgba(255,230,0,0); } }
         @media (prefers-reduced-motion: reduce) { .quiz-links a.submit-quiz { animation: none; } }
+        .quiz-links a.submit-quiz { font-size: .78rem; padding: 3px 10px; }
+        @media (max-width: 700px) { .quiz-links a.submit-quiz { font-size: .72rem; padding: 3px 9px; } }
     </style>
 </head>
 <body>
