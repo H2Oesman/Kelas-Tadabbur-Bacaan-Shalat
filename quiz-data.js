@@ -11,6 +11,10 @@ const PAGE_META = {
         subtitle: "Class 2 (Angkatan 2) · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Table of Contents",
         tocClickable: "Click here first",
+        groupTranscripts: "Lesson Transcripts",
+        transcriptsInfo: "transcript(s) · PDF",
+        openPdf: "Open PDF transcript",
+        pagesWord: "pages",
         pageAbbr: "pg.",
         submitQuiz: "Submit Quiz w/ Google Form",
         tocSearch: "Search by word or surah:ayah…",
@@ -46,6 +50,10 @@ const PAGE_META = {
         subtitle: "Angkatan 2 · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Daftar Isi",
         tocClickable: "Klik di sini dulu",
+        groupTranscripts: "Transkrip Kajian",
+        transcriptsInfo: "transkrip · PDF",
+        openPdf: "Buka transkrip PDF",
+        pagesWord: "halaman",
         pageAbbr: "hal.",
         submitQuiz: "Kirim Jawaban Kuis via Google Form",
         tocSearch: "Cari kata atau surah:ayat…",
@@ -600,3 +608,22 @@ const CLOSING = {
         "Masukan dan saran selalu kami sambut dengan senang hati demi perbaikan yang berkelanjutan."
     ]
 };
+
+/* ---------- Lesson transcripts (PDF files in the same folder; open in a new tab) ---------- */
+const TRANSCRIPTS = [
+    {
+        n: 3,
+        file: "Transkrip-Pertemuan-3-Dahsyatnya-Niat.pdf",
+        pages: 27,
+        id: {
+            title: "Pertemuan 3 — Dahsyatnya Niat",
+            date: "Rabu, 10 Desember 2026",
+            topics: "Rukun & syarat ibadah · refleksi adzan & shalat berjamaah · niat dalam Mazhab Syafi'i (Safinatun Najah) · hadits-hadits tentang niat · tiga golongan pertama yang masuk neraka · empat golongan manusia · tanya jawab (jamak, qashar, niat)"
+        },
+        en: {
+            title: "Session 3 — The Power of Intention",
+            date: "Wednesday, 10 December 2026",
+            topics: "Pillars & conditions of worship · review of the adhan & congregational prayer · intention in the Shafi'i school (Safinat an-Najah) · hadiths on intention · the first three into the Fire · the four kinds of people · Q&A (combining, shortening, intention)"
+        }
+    }
+];

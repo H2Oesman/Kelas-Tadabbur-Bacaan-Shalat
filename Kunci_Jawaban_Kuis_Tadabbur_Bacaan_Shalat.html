@@ -721,6 +721,7 @@
         @media (max-width: 700px) { .quiz-links a.submit-quiz { font-size: .72rem; padding: 3px 9px; } }
         .mushaf-page { font-size: .8em; opacity: .75; margin-left: 4px; white-space: nowrap; }
         .mushaf-page::before { content: "· "; }
+        a.ans-btn.transcript-btn { display: inline-block; text-decoration: none; margin-top: 4px; }
     </style>
 </head>
 <body>
@@ -767,7 +768,7 @@
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js?v=20261211a"></script>
+    <script src="quiz-data.js?v=20261211b"></script>
     <script>
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
@@ -844,6 +845,10 @@
                 Object.keys(VERSES).forEach(ref => {
                     toc += `<li><a class="toc-link" data-target="v-${ref}" data-title="${esc(VERSES[ref].surah)}"><span class="toc-label-text">${esc(VERSES[ref].surah)}</span><span class="toc-ref">${ref}</span></a></li>`;
                 });
+                toc += `</ul><div class="toc-group-label">${M.groupTranscripts}</div><ul class="toc-list">`;
+                TRANSCRIPTS.forEach(t => {
+                    toc += `<li><a class="toc-link" data-target="transkrip${t.n}" data-title="${esc(t[lang].title)}"><span class="toc-label-text">${esc(t[lang].title)}</span><span class="toc-ref">PDF</span></a></li>`;
+                });
                 toc += `</ul><div class="toc-group-label">${M.groupQA}</div><ul class="toc-list">`;
                 QA.forEach((qa,i) => {
                     toc += `<li><a class="toc-link" data-target="${qa.id}" data-title="${esc(qa['q_'+lang])}"><span class="toc-label-text">${i+1}. ${esc(qa['q_'+lang])}</span><span class="toc-ref"></span></a></li>`;
@@ -904,6 +909,19 @@
                     }));
                     const usedHtml = usedIn.length ? `<span class="used-in"><i class="fas fa-circle-check"></i> ${usedIn.join(' ')}</span>` : '';
                     body += `<div id="v-${ref}" class="dhikr-card"><div class="theme-title">QS. ${esc(v.surah)} <span class="reference-inline">(${qLink(ref)})</span> ${usedHtml}</div>${verseHtml(ref, lang)}</div>`;
+                });
+                body += popClose;
+
+                // Transcripts section (each PDF opens in a new tab)
+                body += popOpen('transkrip', M.groupTranscripts, 'fa-file-lines', `${TRANSCRIPTS.length} ${M.transcriptsInfo}`, M);
+                TRANSCRIPTS.forEach(t => {
+                    const T = t[lang];
+                    body += `<div id="transkrip${t.n}" class="dhikr-card">
+                        <div class="theme-title">${esc(T.title)}</div>
+                        <div class="small" style="opacity:.75;margin-bottom:6px">${esc(T.date)} · ${t.pages} ${M.pagesWord}</div>
+                        <div class="answer-box">${esc(T.topics)}</div>
+                        <a class="ans-btn transcript-btn" href="${t.file}" target="_blank" rel="noopener" data-no-popup><i class="fas fa-file-pdf"></i> ${M.openPdf}</a>
+                    </div>`;
                 });
                 body += popClose;
 
@@ -995,7 +1013,7 @@
                ?Indonesian       open in Bahasa Indonesia (wins if both are given)
                ?Transliteration  show transliteration
                ?Dark             dark mode
-               …plus a place to open: ?kuis1  ?kuis2  ?sesi1  ?sesi2  ?ayat  ?51:56  ?QA  ?Poster
+               …plus a place to open: ?kuis1  ?kuis2  ?sesi1  ?sesi2  ?ayat  ?transkrip  ?51:56  ?QA  ?Poster
                e.g. https://…/Kunci_Jawaban_Kuis_Tadabbur_Bacaan_Shalat.html?English&Dark&kuis2 */
             const hasParam = n => [...params.keys()].some(k => k.trim().toLowerCase() === n);
             let lang = store.get('quizLanguage') || 'indonesian';
@@ -1284,7 +1302,7 @@
             for (const key of params.keys()) {
                 let el = null;
                 if (/^\d+:\d+(-\d+)?$/.test(key)) el = active().querySelector(`#v-${CSS.escape(key)}`) || active().querySelector(`[data-ref="${key}"]`);
-                else if (/^(kuis[12]|ayat)$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
+                else if (/^(kuis[12]|ayat|transkrip)$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
                 else if (/^sesi\d+$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
                 else if (/^(poster|about)$/i.test(key)) { openAbout(); break; }
                 else if (key.toUpperCase() === 'QA') el = active().querySelector('#qa');
