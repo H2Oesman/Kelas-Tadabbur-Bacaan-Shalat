@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Tadabbur Bacaan Shalat</title>
+<script id="ti-shared">/* Taman Ilmu: settings shared by all pages, kept until changed */
+(function(){try{var L=window.localStorage,P=Storage.prototype,set=P.setItem,M={'quizLanguage':['ti_lang',function(v){return v==='english'?'en':'id'},function(s){return s==='en'?'english':'indonesian'}],'darkMode':['ti_dark',function(v){return v==='true'?'1':'0'},function(s){return s==='1'?'true':'false'}],'transliteration':['ti_translit',function(v){return v==='true'?'1':'0'},function(s){return s==='1'?'true':'false'}]};
+for(var k in M){var s=L.getItem(M[k][0]);if(s!==null)set.call(L,k,M[k][2](s));}
+P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))set.call(L,M[k][0],M[k][1](String(v)));}catch(e){}};
+}catch(e){}})();</script>
     <meta name="description" content="👉 Silakan klik / Please click — Kelas Tadabbur Bacaan Shalat — Ma'had Virtual At-Tabi'in Depok bersama Ustadz Muhammad Setiawan. 9 pertemuan memahami makna bacaan shalat, dari adzan &amp; wudhu, takbir, Al-Fatihah, rukuk &amp; sujud hingga tasyahud, agar tercapai khusyuk dan kelezatan dalam shalat. Kunci jawaban kuis, rekaman, infografis &amp; tanya jawab." />
     <meta name="application-name" content="Tadabbur Bacaan Shalat" />
     <meta name="apple-mobile-web-app-title" content="Tadabbur Bacaan Shalat" />
@@ -725,6 +730,7 @@
     </style>
 
 
+
 <style id="ti-css">
 .ti-back{text-align:center;margin:10px 0 14px;font-family:inherit}
 .ti-back a{display:inline-block;padding:6px 16px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;line-height:1.4}
@@ -749,12 +755,12 @@
     <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Go to bottom" title="Ke paling bawah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
     <div class="container">
-        <p class="ti-back ti-top"><a href="https://h2oesman.github.io/Taman_Ilmu/"><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
+        <p class="ti-back ti-top"><a href="https://h2oesman.github.io/Taman_Ilmu/" data-no-popup><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
         <div class="bismillah">﷽</div>
         <div id="english-content" class="hidden"></div>
         <div id="indonesian-content"></div>
         <footer id="siteFooter"></footer>
-        <p class="ti-back ti-bottom"><a href="https://h2oesman.github.io/Taman_Ilmu/"><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
+        <p class="ti-back ti-bottom"><a href="https://h2oesman.github.io/Taman_Ilmu/" data-no-popup><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
     </div>
 
     <!-- About the class pop-up (click the page title) — same as "About" in index.html -->
@@ -782,7 +788,7 @@
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js?v=20261211b"></script>
+    <script src="quiz-data.js?v=20261214a"></script>
     <script>
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
@@ -951,7 +957,7 @@
                 return `<h1 class="surah-title about-open" role="button" tabindex="0" aria-haspopup="dialog" title="${esc(ABOUT[lang].title)}">${esc(M.title)} <i class="fas fa-circle-info about-i" aria-hidden="true"></i></h1>
                     <div class="about-hint about-open" role="button" tabindex="0">ⓘ ${esc(ABOUT[lang].hint)}</div>
                     <div class="subtitle">${esc(M.subtitle)}</div>
-                    <nav class="toc-box" id="toc-${sfx}">
+                    <nav class="toc-box toc-open" id="toc-${sfx}">
                         <div class="toc-header" id="toc-header-${sfx}">
                             <div class="toc-title"><i class="fas fa-list"></i> ${M.tocTitle}: <span class="toc-clickable-tag">${M.tocClickable}</span></div>
                             <i class="fas fa-chevron-down toc-chevron"></i>
