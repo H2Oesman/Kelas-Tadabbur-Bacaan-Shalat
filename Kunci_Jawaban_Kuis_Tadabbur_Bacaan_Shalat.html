@@ -756,10 +756,10 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <div id="transliterationToggle" class="transliteration-toggle"><i class="fas fa-language"></i> Tampilkan Transliterasi</div>
     <div id="darkModeToggle" class="dark-mode-toggle"><i class="fas fa-moon"></i> Mode Gelap</div>
     <!-- Scroll arrows (as in Arrahman_Umrah.html): left = one screen up/down, right = top/bottom -->
-    <div id="scrollUp" class="scroll-arrow up" role="button" tabindex="0" aria-label="Scroll up" title="Naik satu layar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="scrollDown" class="scroll-arrow down" role="button" tabindex="0" aria-label="Scroll down" title="Turun satu layar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="doubleUpScroll" class="scroll-arrow-double up-double" role="button" tabindex="0" aria-label="Go to top" title="Ke paling atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Go to bottom" title="Ke paling bawah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="scrollUp" class="scroll-arrow up" role="button" tabindex="0" aria-label="Gulir ke atas" data-aria-id="Gulir ke atas" data-aria-en="Scroll up" title="Naik satu layar" data-title-id="Naik satu layar" data-title-en="Up one screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="scrollDown" class="scroll-arrow down" role="button" tabindex="0" aria-label="Gulir ke bawah" data-aria-id="Gulir ke bawah" data-aria-en="Scroll down" title="Turun satu layar" data-title-id="Turun satu layar" data-title-en="Down one screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="doubleUpScroll" class="scroll-arrow-double up-double" role="button" tabindex="0" aria-label="Ke paling atas" data-aria-id="Ke paling atas" data-aria-en="Go to top" title="Ke paling atas" data-title-id="Ke paling atas" data-title-en="Go to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Ke paling bawah" data-aria-id="Ke paling bawah" data-aria-en="Go to bottom" title="Ke paling bawah" data-title-id="Ke paling bawah" data-title-en="Go to bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
     <div class="container">
         <p class="ti-back ti-top"><a href="https://h2oesman.github.io/Taman_Ilmu/" data-no-popup><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
@@ -773,7 +773,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <!-- About the class pop-up (click the page title) — same as "About" in index.html -->
     <div class="about-overlay" id="aboutOverlay" hidden>
         <div class="about-win" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-            <button type="button" class="about-close" id="aboutClose" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+            <button type="button" class="about-close" id="aboutClose" aria-label="Tutup" data-aria-id="Tutup" data-aria-en="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
             <svg class="about-wave" viewBox="0 0 230 150" aria-hidden="true"><g fill="none" stroke="#3d2412" stroke-width="0.8" opacity="0.85"><path d="M-10 20 C 40 10, 70 40, 100 95 S 170 150, 230 120" /><path d="M-10 24 C 40 14, 70 43, 100 93 S 170 147, 230 122" /><path d="M-10 28 C 40 18, 70 46, 100 91 S 170 144, 230 124" /><path d="M-10 32 C 40 22, 70 49, 100 89 S 170 141, 230 126" /><path d="M-10 36 C 40 26, 70 52, 100 87 S 170 138, 230 128" /></g></svg>
             <div id="aboutBody"></div>
         </div>
@@ -782,7 +782,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <div id="lightbox" class="lightbox"><img alt=""></div>
 
     <!-- Pop-up viewer: every link opens here instead of a new tab -->
-    <div class="pdf-player hidden" id="pdfPlayer" role="dialog" aria-label="Viewer">
+    <div class="pdf-player hidden" id="pdfPlayer" role="dialog" aria-label="Penampil" data-aria-id="Penampil" data-aria-en="Viewer">
         <div class="pdf-bar">
             <span class="pdf-title" id="pdfTitle"></span>
             <a class="pdf-ext" id="pdfExt" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -795,8 +795,10 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     </div>
 
     <!-- All content variables live in quiz-data.js -->
-    <script src="quiz-data.js?v=20261214a"></script>
+    <script src="quiz-data.js?v=20261220a"></script>
     <script>
+const REF_EN={"HR. Abu Dawud no. 498–499; Infografis Pertemuan 2": "Sunan Abi Dawud 498–499; Session 2 infographic", "HR. Abu Dawud no. 499": "Sunan Abi Dawud 499", "HR. Abu Ya'la no. 4386; Ath-Thabarani, Al-Mu‘jam Al-Awsath no. 897; Al-Baihaqi, Syu‘ab Al-Iman no. 4929 — dinilai hasan oleh Al-Albani (Shahih Al-Jami‘ 1880; Ash-Shahihah 1113); sebagian ulama (Al-Bushiri, Mughlathai) melemahkan sanadnya karena Mush‘ab bin Tsabit": "Musnad Abi Ya‘la 4386; at-Tabarani, al-Mu‘jam al-Awsat 897; al-Bayhaqi, Shu‘ab al-Iman 4929 — graded hasan by al-Albani (Sahih al-Jami‘ 1880; as-Silsilah as-Sahihah 1113); some scholars (al-Busiri, Mughlatay) consider its chain weak because of Mus‘ab ibn Thabit", "HR. Al-Bukhari no. 159; Muslim no. 226": "Sahih al-Bukhari 159; Sahih Muslim 226", "HR. Al-Bukhari no. 50; Muslim no. 8–9 (Muttafaqun ‘alaih)": "Sahih al-Bukhari 50; Sahih Muslim 8–9 (agreed upon)", "HR. Ibnu Majah no. 4171; Ahmad no. 23498 (dari Abu Ayyub r.a.) — dinilai hasan oleh Al-Albani, dikuatkan riwayat Ibnu Umar (Ash-Shahihah 1914); sebagian muhaqqiq melemahkan sanad Abu Ayyub karena ‘Utsman bin Jubair majhul": "Sunan Ibn Majah 4171; Musnad Ahmad 23498 (from Abu Ayyub) — graded hasan by al-Albani, supported by Ibn ‘Umar's narration (as-Silsilah as-Sahihah 1914); some editors consider Abu Ayyub's chain weak because ‘Uthman ibn Jubayr is unknown", "HR. Muslim no. 234": "Sahih Muslim 234", "HR. Muslim no. 249; lihat juga Al-Bukhari no. 136, Muslim no. 246": "Sahih Muslim 249; see also Sahih al-Bukhari 136, Sahih Muslim 246", "HR. Muslim no. 384; Al-Bukhari no. 614": "Sahih Muslim 384; Sahih al-Bukhari 614", "HR. Muslim no. 386": "Sahih Muslim 386", "Infografis Pertemuan 2 — “Keajaiban Struktur Lafaz”": "Session 2 infographic — “The Wonder of the Wording's Structure”", "QS. Adz-Dzariyat [51]: 56": "Qur'an 51:56", "QS. Adz-Dzariyat [51]: 56; Slide Pertemuan 1": "Qur'an 51:56; Session 1 slide", "QS. Al-Baqarah [2]: 31": "Qur'an 2:31", "QS. Al-Ma'idah [5]: 6": "Qur'an 5:6", "QS. Al-Mulk [67]: 2": "Qur'an 67:2", "QS. Al-‘Alaq [96]: 1–5": "Qur'an 96:1–5", "QS. Maryam [19]: 59; Tafsir Ibnu Katsir": "Qur'an 19:59; Tafsir Ibn Kathir", "Slide Pertemuan 1; QS. Fathir [35]: 28": "Session 1 slide; Qur'an 35:28", "Slide Pertemuan 1; atsar Ibnu Mas‘ud (Ath-Thabarani, Al-Kabir) — sumber kisah wewangian belum terverifikasi": "Session 1 slide; report from Ibn Mas‘ud (at-Tabarani, al-Kabir) — the source of the perfume story is not yet verified"};
+
         (function() {
             const SURAH_NO = { "Adz-Dzariyat":51, "Al-Mulk":67, "Al-Baqarah":2, "Al-'Alaq":96, "Maryam":19, "Al-Ma'idah":5 };
             const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -843,7 +845,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
             let LANG_NOW = 'id';
             // Mushaf Madinah page number: "hal. 523" (Indonesian) / "pg. 523" (English)
             const pageTag = (ref, lang) => (VERSES[ref] && VERSES[ref].page) ? `<span class="mushaf-page" title="Mushaf Madinah">${PAGE_META[lang].pageAbbr} ${VERSES[ref].page}</span>` : '';
-            const qLink = ref => `<a href="${quranUrl(ref, LANG_NOW)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${VERSES[ref] ? VERSES[ref].surah + ' ' : ''}${ref}">${ref}</a>${pageTag(ref, LANG_NOW)}`;
+            const qLink = ref => `<a href="${quranUrl(ref, LANG_NOW)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="${LANG_NOW==='en'?'':'QS. '}${VERSES[ref] ? VERSES[ref].surah + ' ' : ''}${ref}">${ref}</a>${pageTag(ref, LANG_NOW)}`;
 
             function verseHtml(ref, lang) {
                 const v = VERSES[ref]; if (!v) return '';
@@ -851,7 +853,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
                     <div class="arabic-quran" data-ref="${ref}">${v.arabic}</div>
                     <div class="ayah-audio"><label class="speed-sel" title="${lang==='en'?'Speed':'Kecepatan'}">⏩ <select data-speed aria-label="${lang==='en'?'Speed':'Kecepatan'}">${[0.5,0.75,1,1.25,1.5].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label><button type="button" data-play-ref="${ref}" title="Mishary Rashid Alafasy"><i class="fas fa-play"></i> ${lang==='en'?'Listen · Mishary Alafasy':'Dengarkan · Misyari Al-Afasy'}</button></div>
                     <div class="transliteration">${esc(v.translit)}</div>
-                    <div class="translation">${esc(v[lang])} <a href="${quranUrl(ref, lang)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="QS. ${v.surah} ${ref}">(${lang==='en'?"Qur'an":'QS.'} ${v.surah} ${ref})</a>${pageTag(ref, lang)}<div class="ref-line">${TRANSLATION_CREDIT[lang]}</div></div>
+                    <div class="translation">${esc(v[lang])} <a href="${quranUrl(ref, lang)}" target="_blank" rel="noopener" data-no-popup data-viewer-title="${lang==='en'?'':'QS. '}${v.surah} ${ref}">(${lang==='en'?"Qur'an":'QS.'} ${v.surah} ${ref})</a>${pageTag(ref, lang)}<div class="ref-line">${TRANSLATION_CREDIT[lang]}</div></div>
                     ${v.note ? `<div class="verse-note"><i class="fas fa-lightbulb"></i> ${v.note[lang]}</div>` : ''}
                 </div>`;
             }
@@ -918,7 +920,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
 
                 QUIZZES.forEach(qz => {
                     // compact key table
-                    let rows = qz.questions.map(q => `<tr><td>${q.n}${q.formNo?` <small>(form #${q.formNo})</small>`:''}</td><td class="ans">${q.answer}</td><td><a data-jump="${qz.key}-q${q.n}">${esc(q['q_'+lang])}</a></td></tr>`).join('');
+                    let rows = qz.questions.map(q => `<tr><td>${q.n}${q.formNo?` <small>(${lang==='en'?'form':'formulir'} #${q.formNo})</small>`:''}</td><td class="ans">${q.answer}</td><td><a data-jump="${qz.key}-q${q.n}">${esc(q['q_'+lang])}</a></td></tr>`).join('');
                     body += `<div id="${qz.key}" class="dhikr-card quiz-launch">
                         <div class="theme-title"><i class="fas fa-circle-check"></i> ${esc(qz[lang].title)}</div>
                         <div class="small">${qz.questions.length} ${M.questionsWord}</div>
@@ -938,19 +940,19 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
                         <div class="key-wrap" hidden><table class="key-table"><tr><th>${M.keyTableQ}</th><th>${M.keyTableA}</th><th>${M.keyTableTopic}</th></tr>${rows}</table></div>`;
                     qz.questions.forEach(q => {
                         const stem = lang==='en' ? q.q_en : q.q_id;
-                        const alt  = lang==='en' ? q.q_id : '';
-                        const opts = q.options.map(o => `<li data-pick="${o[0]}" tabindex="0" role="button"><span class="letter">${o[0]}</span><span>${esc(o[1])}${lang==='en'?`<span class="gloss">${esc(o[2])}</span>`:''}</span></li>`).join('');
+                        const alt  = '';   /* each language shows only its own wording */
+                        const opts = q.options.map(o => `<li data-pick="${o[0]}" tabindex="0" role="button"><span class="letter">${o[0]}</span><span>${esc(lang==='en' ? o[2] : o[1])}</span></li>`).join('');
                         body += `<div id="${qz.key}-q${q.n}" class="dhikr-card">
                             <div class="theme-title">${q.n}. ${esc(stem)} ${q.verse?`<span class="reference-inline">(${qLink(q.verse)})</span>`:''}</div>
                             ${alt?`<div class="q-stem-alt">${esc(alt)}</div>`:''}
                             ${q.verse ? verseHtml(q.verse, lang) : ''}
-                            ${(q.related||[]).map(r => `<div class="related-label">${lang==='en'?'Related verse':'Ayat terkait'} — QS. ${esc(VERSES[r].surah)} ${qLink(r)}</div>${verseHtml(r, lang)}`).join('')}
+                            ${(q.related||[]).map(r => `<div class="related-label">${lang==='en'?'Related verse':'Ayat terkait'} — ${lang==='en'?'':'QS. '}${esc(VERSES[r].surah)} ${qLink(r)}</div>${verseHtml(r, lang)}`).join('')}
                             <ul class="opt-list">${opts}</ul>
                             <button type="button" class="ans-btn" data-answer="${qz.key}-q${q.n}"><i class="fas fa-key"></i> ${M.showAnswer}</button>
                             <div class="ans-inline" hidden><div class="ans-verdict-slot"></div><div class="ans-verdict">${M.answerLabel}:</div>
-                                <div class="ans-letter"><span class="letter">${q.answer}</span> ${esc(q.options.find(o=>o[0]===q.answer)[1])}${lang==='en'?`<span class="gloss">${esc(q.options.find(o=>o[0]===q.answer)[2])}</span>`:''}</div>
+                                <div class="ans-letter"><span class="letter">${q.answer}</span> ${esc(q.options.find(o=>o[0]===q.answer)[lang==='en'?2:1])}${false?``:''}</div>
                                 <div class="answer-box"><span class="lbl">${M.whyLabel}:</span> ${esc(lang==='en'?q.why_en:q.why_id)}
-                                    <div class="ref-line"><i class="fas fa-book"></i> ${M.refLabel}: ${esc(q.ref)}</div>
+                                    <div class="ref-line"><i class="fas fa-book"></i> ${M.refLabel}: ${esc(lang==='en' ? (REF_EN[q.ref]||q.ref) : q.ref)}</div>
                                 </div>
                             </div>
                         </div>`;
@@ -969,7 +971,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
                             usedIn.push(`<a class="used-in-link" data-jump="${qz.key}-q${q.n}" title="${esc(lang==='en'?q.q_en:q.q_id)}">${esc(qz[lang].title.split(' — ')[0])} no. ${q.n}${q.verse === ref ? '' : ` (${M.relatedWord})`}</a>`);
                     }));
                     const usedHtml = usedIn.length ? `<span class="used-in"><i class="fas fa-circle-check"></i> ${usedIn.join(' ')}</span>` : '';
-                    body += `<div id="v-${ref}" class="dhikr-card"><div class="theme-title">QS. ${esc(v.surah)} <span class="reference-inline">(${qLink(ref)})</span> ${usedHtml}</div>${verseHtml(ref, lang)}</div>`;
+                    body += `<div id="v-${ref}" class="dhikr-card"><div class="theme-title">${lang==='en'?'Surah':'QS.'} ${esc(v.surah)} <span class="reference-inline">(${qLink(ref)})</span> ${usedHtml}</div>${verseHtml(ref, lang)}</div>`;
                 });
                 body += popClose;
 
@@ -1377,5 +1379,18 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
             }
         })();
     </script>
+<script id="ti-langattrs">/* Taman Ilmu: tooltips, screen-reader labels and placeholders follow the page language */
+(function(){
+  const isEn=()=>document.body.classList.contains('en')||(!!document.getElementById('english-content')&&!document.getElementById('english-content').classList.contains('hidden'));
+  function apply(){ const L=isEn()?'en':'id';
+    document.querySelectorAll('[data-aria-'+L+']').forEach(e=>{const v=e.getAttribute('data-aria-'+L); if(e.getAttribute('aria-label')!==v) e.setAttribute('aria-label',v)});
+    document.querySelectorAll('[data-title-'+L+']').forEach(e=>{const v=e.getAttribute('data-title-'+L); if(e.title!==v) e.title=v});
+    document.querySelectorAll('[data-ph-'+L+']').forEach(e=>{const v=e.getAttribute('data-ph-'+L); if(e.placeholder!==v) e.placeholder=v});
+    document.querySelectorAll('option[data-t-'+L+']').forEach(o=>{const v=o.getAttribute('data-t-'+L); if(o.textContent!==v) o.textContent=v}); }
+  let q=0; const later=()=>{ if(!q){ q=1; requestAnimationFrame(()=>{ q=0; apply(); }); } };
+  new MutationObserver(later).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  document.addEventListener('click',later,true); apply();
+})();
+</script>
 </body>
 </html>

@@ -8,9 +8,9 @@
 const PAGE_META = {
     en: {
         title: "Tadabbur of the Prayer Recitations",
-        subtitle: "Class 2 (Angkatan 2) · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
+        subtitle: "Class 2 · Ustadh Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Table of Contents",
-        tocClickable: "Click here first",
+        tocClickable: "Start Here",
         groupTranscripts: "Lesson Transcripts",
         transcriptsInfo: "transcript(s) · PDF",
         openPdf: "Open PDF transcript",
@@ -30,7 +30,7 @@ const PAGE_META = {
         openWord: "Open",
         relatedWord: "related verse",
         versesWord: "verses",
-        qaWord: "questions answered by the Ustadz",
+        qaWord: "questions answered by the Ustadh",
         closeWord: "Close",
         questionsWord: "questions",
         showAllAnswers: "Show all answers (key)",
@@ -43,13 +43,13 @@ const PAGE_META = {
         keyTableA: "Answer",
         keyTableTopic: "Topic",
         mainMenu: "Main Menu",
-        note: "Tap an option to check it, or use the “Show answer” button. Answers are drawn from the class materials (slides, summary infographic and syllabus). The Arabic of every ayah was checked against the Uthmani mushaf. Hadith references were checked; where scholars differ on a grading, that difference is noted. Please ask the Ustadz about anything unclear."
+        note: "Tap an option to check it, or use the “Show answer” button. Answers are drawn from the class materials (slides, summary infographic and syllabus). The Arabic of every ayah was checked against the Uthmani mushaf. Hadith references were checked; where scholars differ on a grading, that difference is noted. Please ask the Ustadh about anything unclear."
     },
     id: {
         title: "Tadabbur Bacaan Shalat",
         subtitle: "Angkatan 2 · Ustadz Muhammad Setiawan · Ma'had Virtual At-Tabi'in Depok",
         tocTitle: "Daftar Isi",
-        tocClickable: "Klik di sini dulu",
+        tocClickable: "Mulai di Sini",
         groupTranscripts: "Transkrip Kajian",
         transcriptsInfo: "transkrip · PDF",
         openPdf: "Buka transkrip PDF",
@@ -169,7 +169,7 @@ const VERSES = {
         id: "\"Peliharalah semua shalat(mu), dan (peliharalah) shalat wusthaa. Berdirilah untuk Allah (dalam shalatmu) dengan khusyu'.\"",
         note: {
             id: "<strong>Shalat wustha</strong> menurut pendapat mayoritas ulama adalah <strong>shalat Ashar</strong>. Disebut “wustha” (pertengahan) karena posisinya di pertengahan di antara lima waktu shalat. Dalilnya, Rasulullah ﷺ bersabda pada Perang Ahzab: “Mereka telah menyibukkan kami dari shalat wustha, yaitu shalat Ashar…” (HR. Muslim no. 627; lihat juga Al-Bukhari no. 6396). Ada juga ulama yang berpendapat lain, misalnya shalat Subuh; untuk pendalaman silakan merujuk kepada Ustadz.",
-            en: "<strong>The middle prayer (aṣ-ṣalāt al-wusṭā)</strong>, according to the majority of scholars, is the <strong>‘Aṣr prayer</strong>. It is called “middle” because it sits in the middle of the five daily prayers. The evidence: on the day of al-Aḥzāb the Prophet ﷺ said, “They kept us from the middle prayer, the ‘Aṣr prayer…” (Muslim no. 627; see also al-Bukhārī no. 6396). Some scholars held other views, such as Fajr; please ask the Ustadz for more."
+            en: "<strong>The middle prayer (aṣ-ṣalāt al-wusṭā)</strong>, according to the majority of scholars, is the <strong>‘Aṣr prayer</strong>. It is called “middle” because it sits in the middle of the five daily prayers. The evidence: on the day of al-Aḥzāb the Prophet ﷺ said, “They kept us from the middle prayer, the ‘Aṣr prayer…” (Muslim no. 627; see also al-Bukhārī no. 6396). Some scholars held other views, such as Fajr; please ask the Ustadh for more."
         }
     },
     "5:6": {
@@ -252,7 +252,7 @@ const QUIZZES = [
                 ],
                 answer: "C",
                 why_id: "Jawaban ini mengikuti slide pertemuan 1: sedekah jatuh ke “tangan” Allah sebelum sampai ke tangan peminta, maka beliau ingin memberikan yang terbaik dan harum — contoh ihsan dan itqan dalam beramal. Catatan sumber: ucapan “sedekah jatuh ke tangan Allah sebelum ke tangan peminta” diriwayatkan dari Ibnu Mas‘ud r.a. (Ath-Thabarani, Al-Mu‘jam Al-Kabir; Al-Haitsami menilai para perawinya tsiqah). Ada juga riwayat dari ‘Aisyah r.a. secara marfu‘, namun sanadnya diperbincangkan. Kami belum menemukan sumber kisah ‘Aisyah memberi wewangian pada uang sedekah — silakan tanyakan kepada Ustadz.",
-                why_en: "This answer follows the Session 1 slide: charity falls into Allah's “hand” before it reaches the asker, so she wanted it to be the best and fragrant — an example of iḥsān and itqān. Source note: the words “charity falls into Allah's hand before the asker's” are reported from Ibn Mas‘ūd (aṭ-Ṭabarānī, al-Mu‘jam al-Kabīr; al-Haythamī said its narrators are reliable). A version from ‘Ā'ishah attributed to the Prophet ﷺ also exists, but its chain is discussed. We could not find the source of the report of ‘Ā'ishah perfuming her charity money — please ask the Ustadz.",
+                why_en: "This answer follows the Session 1 slide: charity falls into Allah's “hand” before it reaches the asker, so she wanted it to be the best and fragrant — an example of iḥsān and itqān. Source note: the words “charity falls into Allah's hand before the asker's” are reported from Ibn Mas‘ūd (aṭ-Ṭabarānī, al-Mu‘jam al-Kabīr; al-Haythamī said its narrators are reliable). A version from ‘Ā'ishah attributed to the Prophet ﷺ also exists, but its chain is discussed. We could not find the source of the report of ‘Ā'ishah perfuming her charity money — please ask the Ustadh.",
                 ref: "Slide Pertemuan 1; atsar Ibnu Mas‘ud (Ath-Thabarani, Al-Kabir) — sumber kisah wewangian belum terverifikasi"
             },
             {
@@ -366,7 +366,7 @@ const QUIZZES = [
                 ],
                 answer: "B",
                 why_id: "“Aḍā‘uṣ-ṣalāh” (menyia-nyiakan shalat): Ibnu Katsir menukil dari Ibnu Mas‘ud r.a. dan sebagian salaf bahwa maksudnya mengakhirkan shalat dari waktunya, bukan meninggalkannya sama sekali; sebagian ulama lain menafsirkannya meninggalkan shalat. Pilihan B (“menunda-nunda hingga mendekati akhir waktu”) paling dekat dengan tafsir pertama dan itulah yang dimaksud materi — meskipun tafsir Ibnu Mas‘ud lebih tegas: sampai keluar dari waktunya. Ini perbedaan tafsir di kalangan ulama; untuk pendalaman silakan merujuk kepada Ustadz.",
-                why_en: "“Aḍā‘uṣ-ṣalāh” (they neglected prayer): Ibn Kathīr reports from Ibn Mas‘ūd and some of the Salaf that it means delaying prayer from its time, not abandoning it altogether; other scholars said it means abandoning prayer. Option B (“delaying until near the end of its time”) is closest to the first view and is what the material intends — though Ibn Mas‘ūd's wording is stronger: delaying until the time has passed. This is a difference among the scholars of tafsir; please ask the Ustadz for more.",
+                why_en: "“Aḍā‘uṣ-ṣalāh” (they neglected prayer): Ibn Kathīr reports from Ibn Mas‘ūd and some of the Salaf that it means delaying prayer from its time, not abandoning it altogether; other scholars said it means abandoning prayer. Option B (“delaying until near the end of its time”) is closest to the first view and is what the material intends — though Ibn Mas‘ūd's wording is stronger: delaying until the time has passed. This is a difference among the scholars of tafsir; please ask the Ustadh for more.",
                 ref: "QS. Maryam [19]: 59; Tafsir Ibnu Katsir"
             },
             {
@@ -573,7 +573,7 @@ const ABOUT = {
             "Have we ever recited <em>Alḥamdu lillāhi Rabbil-‘ālamīn</em> without truly taking in its meaning? Have our tongues said the takbīr, the supplications and the praise of Allah while our hearts and minds wandered elsewhere?",
             "Prayer is not only movements and recitations. Within it are praise, supplication, glorification, servitude, and a beautiful conversation between a servant and his Lord.",
             "<strong>Kelas Tadabbur Bacaan Shalat — Angkatan 2</strong> helps us understand the meaning of the prayer recitations in depth, so our worship becomes more meaningful, our hearts more present, and we can taste <em>khushū‘</em> and the sweetness of prayer.",
-            "<strong>Online via Zoom · 9 sessions</strong> — every Wednesday 08.30–09.30 WIB or Monday 20.00–21.00 WIB. Taught by <strong>Ustadz Muhammad Setiawan</strong>, Ma'had Virtual At-Tabi'in Depok. More than 100 participants took part in the first cohort."
+            "<strong>Online via Zoom · 9 sessions</strong> — every Wednesday 08.30–09.30 WIB or Monday 20.00–21.00 WIB. Taught by <strong>Ustadh Muhammad Setiawan</strong>, Ma'had Virtual At-Tabi'in Depok. More than 100 participants took part in the first cohort."
         ]
     },
     id: {
@@ -590,7 +590,7 @@ const ABOUT = {
 
 /* ---------- Footer (same style as Arrahman_Umrah.html) ---------- */
 const FOOTER = {
-    en: "With kind permission of Ustadz Muhammad Setiawan — Kelas Tadabbur Bacaan Shalat — Ma'had Virtual At-Tabi'in Depok",
+    en: "With kind permission of Ustadh Muhammad Setiawan — Kelas Tadabbur Bacaan Shalat — Ma'had Virtual At-Tabi'in Depok",
     id: "Dengan izin Ustadz Muhammad Setiawan — Kelas Tadabbur Bacaan Shalat — Ma'had Virtual At-Tabi'in Depok",
     hijriFallback: 1448,
     hijriSuffix: { en: "AH", id: "H" },
