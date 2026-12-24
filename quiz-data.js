@@ -93,6 +93,9 @@ const LINKS = {
     quiz2: "https://forms.gle/GmgbLX8C4uNnZxev7",
     recording1: "https://youtu.be/3ULCR6VJK8g",
     recording2: "https://youtu.be/tGSU-rl0PFI",
+    quiz3: "https://forms.gle/MP2Lr4m4XHh7g7tBA",
+    quiz4: "https://forms.gle/RpsKavPszaXJAFrU6",
+    recording4: "https://youtu.be/Ex-fJAbJCfU",
     quranBase: "https://recitequran.com/"   // no longer used; see QURAN_LINKS
 };
 
@@ -106,7 +109,9 @@ const QURAN_LINKS = {
 /* Short links that cannot be framed directly → their embeddable addresses */
 const EMBED_MAP = {
     "https://forms.gle/sKZt7Xw128qLJmLs7": "https://docs.google.com/forms/d/e/1FAIpQLSduK0gzfr0RjehbXROfhHbeIUNXYCgBTBk5Oy9dTISqBbBJHA/viewform?embedded=true",
-    "https://forms.gle/GmgbLX8C4uNnZxev7": "https://docs.google.com/forms/d/e/1FAIpQLSd3JBiVzh6l7-SkdCDBIBiGQIcc5gSZNMaXKzvmunxzTs2ggg/viewform?embedded=true"
+    "https://forms.gle/GmgbLX8C4uNnZxev7": "https://docs.google.com/forms/d/e/1FAIpQLSd3JBiVzh6l7-SkdCDBIBiGQIcc5gSZNMaXKzvmunxzTs2ggg/viewform?embedded=true",
+    "https://forms.gle/MP2Lr4m4XHh7g7tBA": "https://docs.google.com/forms/d/e/1FAIpQLSe8RJEKf3zJbH4nbELGJLSRYZ1rxad7Fs0m8diJaVSqBi0z7g/viewform?embedded=true",
+    "https://forms.gle/RpsKavPszaXJAFrU6": "https://docs.google.com/forms/d/e/1FAIpQLScHBEfQZoKRcFEvbAyhz2DuPico-OItoratOarUZ_KnppOUDQ/viewform?embedded=true"
 };
 
 /* Pop-up viewer labels */
@@ -505,6 +510,654 @@ const QUIZZES = [
                 ref: "HR. Muslim no. 234"
             }
         ]
+    },
+    {
+        "key": "kuis3",
+        "link": "https://forms.gle/MP2Lr4m4XHh7g7tBA",
+        "recording": null,
+        "transcript": 3,
+        "en": {
+            "title": "Quiz 3 — The Power of Intention"
+        },
+        "id": {
+            "title": "Kuis 3 — Dahsyatnya Niat"
+        },
+        "questions": [
+            {
+                "n": 1,
+                "q_id": "Apakah kedudukan niat dalam ibadah shalat?",
+                "q_en": "What is the status of the intention (niyyah) in the prayer?",
+                "options": [
+                    [
+                        "A",
+                        "Syarat sah shalat",
+                        "A condition for the prayer's validity"
+                    ],
+                    [
+                        "B",
+                        "Rukun shalat",
+                        "A pillar of the prayer"
+                    ],
+                    [
+                        "C",
+                        "Sunnah muakkadah",
+                        "An emphasised sunnah"
+                    ],
+                    [
+                        "D",
+                        "Syarat wajib shalat",
+                        "A condition for the prayer being obligatory"
+                    ]
+                ],
+                "answer": "B",
+                "why_id": "Ustadz menegaskan niat adalah rukun pertama shalat (Pertemuan 3), dan mengulanginya saat menjawab pertanyaan di Pertemuan 4: “Niat itu rukun, Pak!” Ini pendapat madzhab Syafi'i yang menjadi rujukan kelas. Catatan: sebagian ulama (antara lain madzhab Hanafi) menggolongkan niat sebagai syarat; keduanya sepakat shalat tidak sah tanpa niat.",
+                "why_en": "The Ustadh stated that the intention is the first pillar of the prayer (Session 3), and repeated it when answering a question in Session 4: “The intention is a pillar.” This is the Shafi'i view the class follows. Note: some scholars (including the Hanafi school) class the intention as a condition; all agree the prayer is not valid without it.",
+                "ref": "Transkrip Pertemuan 3 & 4"
+            },
+            {
+                "n": 2,
+                "q_id": "Apakah perbedaan mendasar antara rukun dan syarat sah dalam ibadah shalat?",
+                "q_en": "What is the basic difference between a pillar and a condition of validity in the prayer?",
+                "options": [
+                    [
+                        "A",
+                        "Rukun dilaksanakan sebelum shalat, sedangkan syarat saat shalat",
+                        "Pillars are done before the prayer, conditions during it"
+                    ],
+                    [
+                        "B",
+                        "Syarat wajib dikerjakan berurutan, sedangkan rukun tidak harus berurutan",
+                        "Conditions must be done in order, pillars need not be"
+                    ],
+                    [
+                        "C",
+                        "Rukun merupakan bagian/internal dari ibadah, sedangkan syarat di luar ibadah",
+                        "A pillar is a part of the act of worship itself; a condition lies outside it"
+                    ],
+                    [
+                        "D",
+                        "Rukun boleh ditinggalkan jika lupa, sedangkan syarat wajib ada",
+                        "A pillar may be left out if forgotten, a condition must be present"
+                    ]
+                ],
+                "answer": "C",
+                "why_id": "Keduanya menentukan sah tidaknya ibadah; bedanya, rukun adalah bagian dari ibadah itu sendiri (mis. takbiratul ihram), sedangkan syarat berada di luarnya (mis. wudhu, menutup aurat, menghadap kiblat).",
+                "why_en": "Both decide whether the worship is valid; the difference is that a pillar is part of the worship itself (e.g. the opening takbir), while a condition lies outside it (e.g. wudu, covering the ʿawrah, facing the qiblah).",
+                "ref": "Transkrip Pertemuan 3"
+            },
+            {
+                "n": 3,
+                "q_id": "Sahabat Rasul yang buta dan sudah tua yang meminta izin untuk tidak shalat berjamaah di masjid tetapi tetap diperintahkan hadir selama mendengar azan adalah…",
+                "q_en": "The elderly blind Companion who asked permission to miss congregational prayer at the mosque, but was told to come as long as he could hear the adhan, was…",
+                "options": [
+                    [
+                        "A",
+                        "Abdullah bin Mas'ud RA",
+                        "ʿAbdullāh ibn Masʿūd"
+                    ],
+                    [
+                        "B",
+                        "Bilal bin Rabah RA",
+                        "Bilāl ibn Rabāḥ"
+                    ],
+                    [
+                        "C",
+                        "Ali bin Abi Thalib RA",
+                        "ʿAlī ibn Abī Ṭālib"
+                    ],
+                    [
+                        "D",
+                        "Abdullah bin Ummi Maktum RA",
+                        "ʿAbdullāh ibn Umm Maktūm"
+                    ]
+                ],
+                "answer": "D",
+                "why_id": "Ibnu Ummi Maktum r.a. mengajukan alasan: sudah tua, sakit-sakitan, buta, rumahnya jauh, tidak ada penuntun, dan jalannya penuh semak. Nabi ﷺ bertanya, “Apakah engkau mendengar azan?” Ia menjawab ya. Beliau bersabda, “Maka datangilah.”",
+                "why_en": "Ibn Umm Maktūm gave his reasons: old, often ill, blind, living far away, with no one to lead him, and a path full of brush. The Prophet ﷺ asked, “Do you hear the call?” He said yes. The Prophet said, “Then answer it.”",
+                "ref": "HR. Abu Dawud no. 552; HR. Muslim no. 653"
+            },
+            {
+                "n": 4,
+                "q_id": "Bagaimanakah pandangan para sahabat Nabi ﷺ di zaman Rasulullah terhadap orang laki-laki yang enggan shalat berjamaah di masjid tanpa uzur?",
+                "q_en": "How did the Companions, in the Prophet's ﷺ time, view a man who avoided congregational prayer at the mosque without an excuse?",
+                "options": [
+                    [
+                        "A",
+                        "Dianggap orang yang sedang khilaf",
+                        "As someone making an honest mistake"
+                    ],
+                    [
+                        "B",
+                        "Dianggap sebagai orang munafik yang jelas kemunafikannya",
+                        "As a hypocrite whose hypocrisy was plain"
+                    ],
+                    [
+                        "C",
+                        "Dianggap orang yang mencari keringanan (rukhshah)",
+                        "As someone taking a concession (rukhṣah)"
+                    ],
+                    [
+                        "D",
+                        "Dianggap sebagai orang awam yang belum paham hukum",
+                        "As a layman who did not yet know the ruling"
+                    ]
+                ],
+                "answer": "B",
+                "why_id": "Abdullah bin Mas'ud r.a. berkata bahwa tidak ada yang tertinggal dari shalat berjamaah kecuali orang munafik yang jelas kemunafikannya, bahkan orang sakit pun dipapah dua orang hingga berdiri di shaf.",
+                "why_en": "ʿAbdullāh ibn Masʿūd said that no one stayed away from congregational prayer except a hypocrite whose hypocrisy was known; even a sick man would be brought, supported between two men, until he stood in the row.",
+                "ref": "HR. Muslim no. 654"
+            },
+            {
+                "n": 5,
+                "q_id": "Dalam Surah Az-Zumar ayat 65, Allah ﷻ menegaskan bahwa jika seseorang berbuat syirik (termasuk syirik dalam niat/riya), maka akibatnya adalah…",
+                "q_en": "In Surah Az-Zumar, verse 65, Allah states that if someone commits shirk (including shirk in intention, i.e. showing off), the result is…",
+                "options": [
+                    [
+                        "A",
+                        "Terhapus seluruh amal perbuatannya dan menjadi orang merugi",
+                        "All their deeds are wiped out and they are among the losers"
+                    ],
+                    [
+                        "B",
+                        "Pahala amalnya dikurangi setengah",
+                        "The reward of their deeds is halved"
+                    ],
+                    [
+                        "C",
+                        "Amalnya ditangguhkan hingga ia bertaubat",
+                        "Their deeds are held back until they repent"
+                    ],
+                    [
+                        "D",
+                        "Wajib membayar fidyah dan kaffarah",
+                        "They must pay fidyah and kaffārah"
+                    ]
+                ],
+                "answer": "A",
+                "why_id": "“La'in asyrakta layaḥbaṭanna ‘amaluka wa latakūnanna minal-khāsirīn” — jika engkau mempersekutukan Allah, niscaya terhapuslah amalmu dan engkau termasuk orang yang merugi. Yang diajak bicara adalah Rasulullah ﷺ, untuk menunjukkan betapa berbahayanya syirik; riya termasuk syirik yang tersembunyi.",
+                "why_en": "“If you associate partners with Allah, your deeds will surely become worthless and you will surely be among the losers.” It is addressed to the Prophet ﷺ himself, to show how grave shirk is; showing off (riyāʾ) is a hidden form of it.",
+                "ref": "QS. Az-Zumar [39]: 65"
+            },
+            {
+                "n": 6,
+                "q_id": "Berdasarkan hadis riwayat At-Tirmidzi tentang 4 golongan manusia dalam hal harta dan ilmu, siapakah yang berada pada kedudukan paling utama?",
+                "q_en": "Per the hadith in At-Tirmidhī about the four kinds of people regarding wealth and knowledge, who holds the highest rank?",
+                "options": [
+                    [
+                        "A",
+                        "Hamba yang diberi ilmu tetapi tidak diberi harta",
+                        "A servant given knowledge but not wealth"
+                    ],
+                    [
+                        "B",
+                        "Hamba yang diberi harta dan ilmu lalu bertakwa dan memanfaatkan hartanya dengan benar",
+                        "A servant given wealth and knowledge who fears Allah and uses the wealth rightly"
+                    ],
+                    [
+                        "C",
+                        "Hamba yang tidak diberi harta maupun ilmu namun rajin beribadah",
+                        "A servant given neither wealth nor knowledge but diligent in worship"
+                    ],
+                    [
+                        "D",
+                        "Hamba yang kaya raya dan sering membagikan hartanya tanpa ilmu",
+                        "A rich servant who often gives away wealth without knowledge"
+                    ]
+                ],
+                "answer": "B",
+                "why_id": "Golongan pertama: diberi harta dan ilmu, bertakwa kepada Rabb-nya dengan hartanya, menyambung silaturahmi, dan mengetahui hak Allah di dalamnya — “fa hādzā bi-afḍalil-manāzil”, inilah kedudukan paling utama.",
+                "why_en": "The first kind: given wealth and knowledge, fearing his Lord in it, keeping family ties, and knowing Allah's right in it — “this is the best of ranks.”",
+                "ref": "HR. At-Tirmidzi no. 2325; Ibnu Majah no. 4228"
+            },
+            {
+                "n": 7,
+                "q_id": "Mengapa hamba golongan kedua (diberi ilmu tetapi tidak diberi harta) bisa mendapatkan pahala yang sama dengan golongan pertama yang kaya dan dermawan?",
+                "q_en": "Why can the servant of the second kind (given knowledge but not wealth) earn the same reward as the first, rich and generous one?",
+                "options": [
+                    [
+                        "A",
+                        "Karena ia rajin berpuasa sunnah",
+                        "Because he often fasts voluntary fasts"
+                    ],
+                    [
+                        "B",
+                        "Karena ia meminjam uang untuk bersedekah",
+                        "Because he borrows money to give in charity"
+                    ],
+                    [
+                        "C",
+                        "Karena ia mendoakan keburukan bagi hamba yang kaya",
+                        "Because he prays for harm to the rich servant"
+                    ],
+                    [
+                        "D",
+                        "Karena niatnya yang jujur dan benar diikat oleh ilmunya",
+                        "Because his honest, sound intention is anchored by his knowledge"
+                    ]
+                ],
+                "answer": "D",
+                "why_id": "Ia “ṣādiqun-niyyah” — jujur niatnya: “Andai aku punya harta, aku akan beramal seperti si fulan.” Maka “fahuwa biniyyatihi fa ajruhumā sawā'” — dengan niatnya, pahala keduanya sama. Ustadz menekankan: ilmulah yang meluruskan niat.",
+                "why_en": "He is “true in intention”: “If I had wealth, I would do as so-and-so does.” So “by his intention, their reward is the same.” The Ustadh stressed that it is knowledge that sets the intention right.",
+                "ref": "HR. At-Tirmidzi no. 2325; Ibnu Majah no. 4228"
+            },
+            {
+                "n": 8,
+                "q_id": "Di manakah tempat niat yang sesungguhnya dan menjadi penentu sahnya ibadah?",
+                "q_en": "Where does the intention truly reside, the one that decides whether worship is valid?",
+                "options": [
+                    [
+                        "A",
+                        "Di lisan",
+                        "On the tongue"
+                    ],
+                    [
+                        "B",
+                        "Di pikiran",
+                        "In the mind"
+                    ],
+                    [
+                        "C",
+                        "Di hati",
+                        "In the heart"
+                    ],
+                    [
+                        "D",
+                        "Pada gerakan takbiratul ihram",
+                        "In the movement of the opening takbir"
+                    ]
+                ],
+                "answer": "C",
+                "why_id": "Niat tempatnya di hati. Contoh dari Ustadz: jika lisan keliru mengucapkan “zuhur” padahal hati berniat shalat subuh, yang berlaku adalah niat di hati. Dalam madzhab Syafi'i melafalkan niat hukumnya sunnah, untuk menguatkan niat di hati.",
+                "why_en": "The intention resides in the heart. The Ustadh's example: if the tongue mistakenly says “Ẓuhr” while the heart intends Fajr, the intention in the heart counts. In the Shafi'i school saying the intention aloud is recommended, to support the intention in the heart.",
+                "ref": "Transkrip Pertemuan 3"
+            },
+            {
+                "n": 9,
+                "q_id": "Untuk shalat fardhu (seperti shalat Zuhur), berapakah kata minimal yang harus ada dalam lafaz niat menurut aturan rinci Mazhab Syafi'i?",
+                "q_en": "For an obligatory prayer (such as Ẓuhr), what is the minimum number of words in the spoken intention under the detailed rules of the Shafi'i school?",
+                "options": [
+                    [
+                        "A",
+                        "1 kata (Ushalli)",
+                        "1 word (uṣallī)"
+                    ],
+                    [
+                        "B",
+                        "2 kata (Ushalli + Nama Shalat)",
+                        "2 words (uṣallī + name of the prayer)"
+                    ],
+                    [
+                        "C",
+                        "3 kata (Ushalli + Fardha + Nama Shalat)",
+                        "3 words (uṣallī + farḍa + name of the prayer)"
+                    ],
+                    [
+                        "D",
+                        "5 kata lengkap dengan rakaat dan kiblat",
+                        "5 words, with the rak'ahs and the qiblah"
+                    ]
+                ],
+                "answer": "C",
+                "why_id": "Safinatun Najah: untuk shalat fardhu wajib ada qashdul-fi'l (“ushalli”), ta'yin (“zhuhri”) dan fardhiyyah (“fardha”) — cukup “Ushalli fardha zhuhri”. Tambahan jumlah rakaat, menghadap kiblat, dst. tidak wajib. Shalat sunnah yang terikat waktu cukup 2 komponen, sunnah mutlak cukup “ushalli”.",
+                "why_en": "Safīnat an-Najāh: an obligatory prayer needs the intent to do it (“uṣallī”), its identity (“ẓuhri”) and its obligatoriness (“farḍa”) — “Uṣallī farḍa ẓ-ẓuhri” is enough. Adding the number of rak'ahs, facing the qiblah, etc. is not required. A timed voluntary prayer needs two parts; a general voluntary prayer just “uṣallī”.",
+                "ref": "Safinatun Najah; Transkrip Pertemuan 3"
+            },
+            {
+                "n": 10,
+                "q_id": "Menjaga keikhlasan niat harus dilakukan pada tiga keadaan, yaitu…",
+                "q_en": "Keeping the intention sincere must be done at three points, namely…",
+                "options": [
+                    [
+                        "A",
+                        "Sebelum beramal, ketika beramal, dan setelah beramal",
+                        "Before the deed, during it, and after it"
+                    ],
+                    [
+                        "B",
+                        "Saat azan, saat iqamah, dan saat takbir",
+                        "At the adhan, the iqamah and the takbir"
+                    ],
+                    [
+                        "C",
+                        "Di masjid, di rumah, dan di tempat kerja",
+                        "At the mosque, at home and at work"
+                    ],
+                    [
+                        "D",
+                        "Ketika sehat, ketika sakit, dan ketika safar",
+                        "In health, in illness and while travelling"
+                    ]
+                ],
+                "answer": "A",
+                "why_id": "“Niat ini harus kita jaga di awal, di tengah, dan di akhir.” Di tengah: jangan memperbagus shalat karena dilihat orang yang dihormati. Di akhir: jangan menceritakan ibadah demi pujian, agar amal tidak gugur.",
+                "why_en": "“We must guard this intention at the start, in the middle and at the end.” In the middle: don't beautify the prayer because someone you respect is watching. At the end: don't tell people about your worship to be praised, so the deed is not lost.",
+                "ref": "Transkrip Pertemuan 3"
+            }
+        ]
+    },
+    {
+        "key": "kuis4",
+        "link": "https://forms.gle/RpsKavPszaXJAFrU6",
+        "recording": "https://youtu.be/Ex-fJAbJCfU",
+        "transcript": 4,
+        "en": {
+            "title": "Quiz 4 — Takbir and the Opening Supplication"
+        },
+        "id": {
+            "title": "Kuis 4 — Takbir dan Doa Iftitah"
+        },
+        "questions": [
+            {
+                "n": 1,
+                "q_id": "Apakah kedudukan Takbiratul Ihram di dalam ibadah shalat?",
+                "q_en": "What is the status of the opening takbir (takbīrat al-iḥrām) in the prayer?",
+                "options": [
+                    [
+                        "A",
+                        "Rukun kedua shalat",
+                        "The second pillar of the prayer"
+                    ],
+                    [
+                        "B",
+                        "Syarat sah shalat",
+                        "A condition for the prayer's validity"
+                    ],
+                    [
+                        "C",
+                        "Sunnah muakkadah",
+                        "An emphasised sunnah"
+                    ],
+                    [
+                        "D",
+                        "Rukun qabliyah shalat",
+                        "A pillar done before the prayer"
+                    ]
+                ],
+                "answer": "A",
+                "why_id": "Takbiratul ihram adalah rukun: dengannya seseorang mulai masuk ke dalam shalat (bukan syarat, karena ia bagian dari shalat). Dalam urutan madzhab Syafi'i yang dipakai kelas, niat adalah rukun pertama (Pertemuan 3), sehingga takbiratul ihram rukun kedua. Di Pertemuan 4 Ustadz menyebutnya “rukun pertama” dalam arti gerakan/ucapan pertama yang tampak. Catatan: madzhab yang menggolongkan niat sebagai syarat menghitung takbiratul ihram sebagai rukun pertama, dan madzhab Hanafi bahkan menggolongkannya sebagai syarat.",
+                "why_en": "The opening takbir is a pillar: with it one enters the prayer (not a condition, since it is part of the prayer). In the Shafi'i order the class follows, the intention is the first pillar (Session 3), so the opening takbir is the second. In Session 4 the Ustadh called it “the first pillar” in the sense of the first visible act. Note: schools that count the intention as a condition make the opening takbir the first pillar, and the Hanafi school even counts it as a condition.",
+                "ref": "Transkrip Pertemuan 3 & 4"
+            },
+            {
+                "n": 2,
+                "q_id": "Mengapa takbir pertama di dalam shalat dinamakan Takbiratul “Ihram”?",
+                "q_en": "Why is the first takbir of the prayer called the takbir of “iḥrām”?",
+                "options": [
+                    [
+                        "A",
+                        "Wajib dilaksanakan dengan mengenakan pakaian kain ihram putih",
+                        "It must be done wearing white iḥrām cloth"
+                    ],
+                    [
+                        "B",
+                        "Merupakan takbir yang dibaca saat memasuki wilayah tanah haram",
+                        "It is the takbir said on entering the Sacred Precinct"
+                    ],
+                    [
+                        "C",
+                        "Menandai terputusnya diri dari seluruh aktivitas dan atribut keduniawian",
+                        "It marks being cut off from all worldly activity and concerns"
+                    ],
+                    [
+                        "D",
+                        "Menandai dimulainya kewajiban membayar fidyah jika terjadi kesalahan",
+                        "It marks the start of an obligation to pay fidyah for mistakes"
+                    ]
+                ],
+                "answer": "C",
+                "why_id": "“Ihram” dari kata ḥarām: dengan takbir ini, hal-hal yang tadinya boleh (berbicara, makan, minum, aktivitas dunia) menjadi terlarang hingga salam. Ustadz menggambarkannya sebagai melepaskan dan melemparkan seluruh urusan dunia ke belakang sambil berkata “Allāhu akbar”.",
+                "why_en": "“Iḥrām” comes from ḥarām: with this takbir, things that were allowed (talking, eating, drinking, worldly activity) become forbidden until the taslim. The Ustadh described it as letting go of every worldly concern and casting it behind you as you say “Allāhu akbar”.",
+                "ref": "Transkrip & Slide Pertemuan 4"
+            },
+            {
+                "n": 3,
+                "q_id": "Kapan setan kembali datang untuk mengganggu dan membisikkan pikiran manusia saat hendak shalat?",
+                "q_en": "When does Satan come back to disturb a person and whisper to them as they are about to pray?",
+                "options": [
+                    [
+                        "A",
+                        "Tepat saat ruku' pertama dimulai",
+                        "Just as the first bowing begins"
+                    ],
+                    [
+                        "B",
+                        "Ketika imam membaca ayat Al-Fatihah",
+                        "When the imam recites al-Fātiḥah"
+                    ],
+                    [
+                        "C",
+                        "Setelah kumandang iqamah selesai",
+                        "Once the iqāmah has been called"
+                    ],
+                    [
+                        "D",
+                        "Saat memasuki tahiyat akhir",
+                        "On reaching the final tashahhud"
+                    ]
+                ],
+                "answer": "C",
+                "why_id": "Setan lari saat azan, kembali setelah azan selesai, lari lagi saat iqamah, lalu kembali setelah iqamah selesai untuk membisikkan “ingatlah ini, ingatlah itu” hingga orang tidak tahu berapa rakaat ia shalat.",
+                "why_en": "Satan flees at the adhan, returns when it ends, flees again at the iqāmah, then returns once the iqāmah is over to whisper “remember this, remember that”, until the person no longer knows how many rak'ahs he has prayed.",
+                "ref": "HR. Bukhari no. 608; Muslim no. 389"
+            },
+            {
+                "n": 4,
+                "q_id": "Bagaimanakah sunnah membaca doa iftitah jika seseorang sedang bertindak sebagai imam shalat berjamaah?",
+                "q_en": "What is the sunnah for the opening supplication when one is leading a congregational prayer as imam?",
+                "options": [
+                    [
+                        "A",
+                        "Membaca doa iftitah yang paling pendek",
+                        "Recite the shortest opening supplication"
+                    ],
+                    [
+                        "B",
+                        "Menggabungkan seluruh variasi doa iftitah sekaligus",
+                        "Combine every version of the opening supplication"
+                    ],
+                    [
+                        "C",
+                        "Membaca doa iftitah dengan suara jahr keras",
+                        "Recite the opening supplication aloud"
+                    ],
+                    [
+                        "D",
+                        "Meninggalkan doa iftitah secara mutlak",
+                        "Leave the opening supplication out altogether"
+                    ]
+                ],
+                "answer": "A",
+                "why_id": "Imam hendaknya membaca yang pendek, seperti “Subḥānakallāhumma wa biḥamdika…”, agar tidak memberatkan makmum. Menggabung beberapa doa iftitah disunnahkan bila shalat sendirian, atau bagi imam bila makmum mengizinkan.",
+                "why_en": "The imam should recite a short one, such as “Subḥānakallāhumma wa biḥamdika…”, so as not to burden those behind him. Combining several versions is recommended when praying alone, or for an imam whose congregation agrees to it.",
+                "ref": "Transkrip & Slide Pertemuan 4"
+            },
+            {
+                "n": 5,
+                "q_id": "Bagaimana hukum membaca doa iftitah bagi seorang makmum masbuq jika imam sudah berdiri membaca Al-Fatihah secara jahr (keras)?",
+                "q_en": "What is the ruling on the opening supplication for a latecomer when the imam is already standing and reciting al-Fātiḥah aloud?",
+                "options": [
+                    [
+                        "A",
+                        "Membaca doa iftitah dengan menyaringkan suara",
+                        "Recite the opening supplication in a raised voice"
+                    ],
+                    [
+                        "B",
+                        "Tetap wajib membaca doa iftitah sampai selesai",
+                        "He must still recite the whole opening supplication"
+                    ],
+                    [
+                        "C",
+                        "Wajib melakukan sujud sahwi di akhir shalat",
+                        "He must make the prostration of forgetfulness at the end"
+                    ],
+                    [
+                        "D",
+                        "Tidak perlu membaca iftitah dan wajib mendengarkan bacaan imam",
+                        "No need for the opening supplication; listen to the imam's recitation"
+                    ]
+                ],
+                "answer": "D",
+                "why_id": "Menurut materi: jika setelah takbir langsung mendengar bacaan imam, doa iftitah tidak perlu dibaca, langsung mendengarkan bacaan imam. Iftitah hukumnya sunnah, dan meninggalkannya tidak perlu sujud sahwi.",
+                "why_en": "Per the material: if after the takbir you immediately hear the imam reciting, there is no need for the opening supplication; listen to the imam's recitation. The supplication is a sunnah, and leaving it out needs no prostration of forgetfulness.",
+                "ref": "Transkrip & Slide Pertemuan 4"
+            },
+            {
+                "n": 6,
+                "q_id": "Pada shalat Idul Fitri atau Idul Adha, kapan doa iftitah disunnahkan untuk dibaca?",
+                "q_en": "In the ʿĪd al-Fiṭr or ʿĪd al-Aḍḥā prayer, when is the opening supplication recommended?",
+                "options": [
+                    [
+                        "A",
+                        "Sebelum Takbiratul Ihram pertama",
+                        "Before the first opening takbir"
+                    ],
+                    [
+                        "B",
+                        "Setelah takbir tambahan yang ketujuh",
+                        "After the seventh extra takbir"
+                    ],
+                    [
+                        "C",
+                        "Di antara setiap sela-sela takbir tambahan",
+                        "Between each of the extra takbirs"
+                    ],
+                    [
+                        "D",
+                        "Setelah selesai membaca surat pendek",
+                        "After reciting the short surah"
+                    ]
+                ],
+                "answer": "B",
+                "why_id": "Sesuai materi kelas: dibaca setelah takbir ketujuh, sebelum Al-Fatihah. Catatan: ini masalah khilaf. Dalam madzhab Syafi'i dan pendapat yang masyhur dari madzhab Hanbali, iftitah dibaca langsung setelah takbiratul ihram, sebelum takbir-takbir tambahan; pendapat lain (salah satu riwayat dari Imam Ahmad) setelah takbir tambahan. Ikuti guru Anda.",
+                "why_en": "Per the class material: after the seventh takbir, before al-Fātiḥah. Note that scholars differ here. In the Shafi'i school and the better-known Hanbali view, it is recited straight after the opening takbir, before the extra takbirs; another view (one narration from Imam Ahmad) puts it after them. Follow your teacher.",
+                "ref": "Transkrip & Slide Pertemuan 4"
+            },
+            {
+                "n": 7,
+                "q_id": "Apakah definisi yang tepat mengenai bacaan “sirr” dalam shalat menurut fiqih Islam?",
+                "q_en": "What is the correct definition of a “sirr” (quiet) recitation in the prayer, in fiqh?",
+                "options": [
+                    [
+                        "A",
+                        "Tetap menggerakkan bibir dan lisan dengan suara lirih",
+                        "Still moving the lips and tongue, in a low voice"
+                    ],
+                    [
+                        "B",
+                        "Membaca bacaan di dalam hati tanpa menggerakkan bibir",
+                        "Reciting in the heart without moving the lips"
+                    ],
+                    [
+                        "C",
+                        "Membaca dengan suara yang dapat didengar seluruh jamaah masjid",
+                        "Reciting so the whole mosque can hear"
+                    ],
+                    [
+                        "D",
+                        "Membaca bacaan shalat dengan hanya menggunakan isyarat mata",
+                        "Reciting by eye signals only"
+                    ]
+                ],
+                "answer": "A",
+                "why_id": "Ustadz menegaskan: sirr tetap menggerakkan bibir dan lisan, suaranya lirih hanya terdengar oleh diri sendiri. Membaca dalam hati tanpa menggerakkan bibir itu keliru.",
+                "why_en": "The Ustadh stressed that a quiet recitation still moves the lips and tongue, in a voice only you can hear. Reciting in the heart without moving the lips is a mistake.",
+                "ref": "Transkrip & Slide Pertemuan 4"
+            },
+            {
+                "n": 8,
+                "q_id": "Doa iftitah model pertama (“Allahumma baa'id bainii…”) berfokus pada permohonan berupa…",
+                "q_en": "The first opening supplication (“Allāhumma bāʿid baynī…”) centres on a request for…",
+                "options": [
+                    [
+                        "A",
+                        "Permintaan kelancaran rezeki dan harta kekayaan",
+                        "Easy provision and wealth"
+                    ],
+                    [
+                        "B",
+                        "Pujian atas kemegahan alam semesta dan seisinya",
+                        "Praise for the splendour of the universe"
+                    ],
+                    [
+                        "C",
+                        "Pembersihan dan penyucian diri dari dosa-dosa kesalahan",
+                        "Cleansing and purification from one's sins"
+                    ],
+                    [
+                        "D",
+                        "Perlindungan dari kejahatan musuh saat berperang",
+                        "Protection from enemies in battle"
+                    ]
+                ],
+                "answer": "C",
+                "why_id": "Isinya tiga permohonan: dijauhkan dari kesalahan sejauh timur dan barat, dibersihkan seperti kain putih dari kotoran, dan dicuci dengan air, salju dan embun.",
+                "why_en": "It holds three requests: to be kept as far from sin as east is from west, to be cleaned like a white cloth from dirt, and to be washed with water, snow and hail.",
+                "ref": "HR. Bukhari no. 744; Muslim no. 598"
+            },
+            {
+                "n": 9,
+                "q_id": "Dalam doa iftitah “Allahumma baa'id”, mengapa digunakan analogi pencucian dengan “air, salju, dan embun”?",
+                "q_en": "In “Allāhumma bāʿid”, why the image of washing with “water, snow and hail”?",
+                "options": [
+                    [
+                        "A",
+                        "Karena salju dan embun adalah air yang paling langka di Jazirah Arab",
+                        "Because snow and hail are the rarest water in Arabia"
+                    ],
+                    [
+                        "B",
+                        "Sebagai simbol bahwa shalat wajib dilakukan di daerah bersalju",
+                        "As a sign that prayer must be done in snowy lands"
+                    ],
+                    [
+                        "C",
+                        "Menunjukkan bahwa dosa hanya bisa hilang saat musim dingin tiba",
+                        "To show sins only go away in winter"
+                    ],
+                    [
+                        "D",
+                        "Dosa bersifat panas dan meresahkan, sehingga butuh mendinginkan dan menyembuhkan hati",
+                        "Sin is hot and unsettling, so the heart needs cooling and healing"
+                    ]
+                ],
+                "answer": "D",
+                "why_id": "Ustadz: dosa itu sifatnya panas, bersumber dari hawa nafsu yang membakar, maka bukan hanya minta dibersihkan tetapi juga didinginkan; dan dosa yang “keras” digosok dengan salju dan es agar bersih dan dingin.",
+                "why_en": "The Ustadh: sin is hot by nature, springing from burning desire, so we ask not only to be cleaned but also cooled; and a “stubborn” sin is scrubbed with snow and ice so it becomes clean and cool.",
+                "ref": "Transkrip & Slide Pertemuan 4"
+            },
+            {
+                "n": 10,
+                "q_id": "Doa iftitah yang diawali menyebut nama-nama malaikat (“Allahumma rabba Jibriila wa Miikaa'iila wa Israafiila…”) berisi permohonan khusus berupa…",
+                "q_en": "The opening supplication that begins by naming angels (“Allāhumma rabba Jibrīla wa Mīkāʾīla wa Isrāfīla…”) asks especially for…",
+                "options": [
+                    [
+                        "A",
+                        "Kemenangan dalam pertempuran melawan musuh",
+                        "Victory in battle against enemies"
+                    ],
+                    [
+                        "B",
+                        "Petunjuk menuju kebenaran di tengah perselisihan dan kebingungan",
+                        "Guidance to the truth amid disagreement and confusion"
+                    ],
+                    [
+                        "C",
+                        "Kesembuhan dari penyakit fisik yang menahun",
+                        "Healing from a long-standing illness"
+                    ],
+                    [
+                        "D",
+                        "Perlindungan harta benda dari musibah bencana alam",
+                        "Protection of property from natural disasters"
+                    ]
+                ],
+                "answer": "B",
+                "why_id": "“Ihdinī limakhtulifa fīhi minal-ḥaqqi bi'idznik” — tunjukkanlah aku kepada kebenaran dalam apa yang diperselisihkan, dengan izin-Mu. Doa ini biasa dibaca Nabi ﷺ saat shalat malam.",
+                "why_en": "“Guide me, by Your leave, to the truth in what they differ over.” The Prophet ﷺ used to recite it in the night prayer.",
+                "ref": "HR. Muslim no. 770"
+            }
+        ]
     }
 ];
 
@@ -550,6 +1203,15 @@ const SESSIONS = [
         infographic: "infografis-pertemuan-2.jpg",
         en: { title: "Session 2 — The Greatness of the Adhan & Wudu", infoMissing: "" },
         id: { title: "Pertemuan 2 — Keagungan Adzan dan Wudhu", infoMissing: "" }
+    },
+    {
+        n: 4, quiz: "kuis4",
+        youtubeId: "Ex-fJAbJCfU",
+        infographic: null,
+        slides: "Slide-Pertemuan-4-Takbir-dan-Doa-Iftitah.pdf",
+        transcript: 4,
+        en: { title: "Session 4 — Takbir and the Opening Supplication (Iftitāḥ)", infoMissing: "No summary infographic for session 4 yet." },
+        id: { title: "Pertemuan 4 — Takbir dan Doa Iftitah", infoMissing: "Infografis pertemuan 4 belum ada." }
     }
 ];
 
@@ -560,8 +1222,8 @@ const POSTER = {
 };
 
 const MEDIA_LABELS = {
-    en: { group: "Recordings & Infographics", recording: "Lesson recording", watch: "Watch the lesson recording", infographic: "Summary infographic", openYT: "Open on YouTube", enlarge: "Click to enlarge", playlist: "Full playlist" },
-    id: { group: "Rekaman & Infografis", recording: "Rekaman pelajaran", watch: "Tonton rekaman pelajaran", infographic: "Infografis ringkasan", openYT: "Buka di YouTube", enlarge: "Klik untuk memperbesar", playlist: "Playlist lengkap" }
+    en: { group: "Recordings & Infographics", recording: "Lesson recording", watch: "Watch the lesson recording", infographic: "Summary infographic", openYT: "Open on YouTube", enlarge: "Click to enlarge", playlist: "Full playlist", slides: "Lesson slides (PDF)", transcript: "Transcript (PDF)", sessionInfo: "Recording · slides · transcript" },
+    id: { group: "Rekaman & Infografis", recording: "Rekaman pelajaran", watch: "Tonton rekaman pelajaran", infographic: "Infografis ringkasan", openYT: "Buka di YouTube", enlarge: "Klik untuk memperbesar", playlist: "Playlist lengkap", slides: "Slide materi (PDF)", transcript: "Transkrip (PDF)", sessionInfo: "Rekaman · slide · transkrip" }
 };
 
 /* ---------- "About the class" pop-up (opens from the page title, like "About" in index.html) ---------- */
@@ -624,6 +1286,21 @@ const TRANSCRIPTS = [
             title: "Session 3 — The Power of Intention",
             date: "Wednesday, 10 December 2026",
             topics: "Pillars & conditions of worship · review of the adhan & congregational prayer · intention in the Shafi'i school (Safinat an-Najah) · hadiths on intention · the first three into the Fire · the four kinds of people · Q&A (combining, shortening, intention)"
+        }
+    },
+    {
+        n: 4,
+        file: "Transkrip-Pertemuan-4-Takbir-dan-Iftitah.pdf",
+        pages: 12,
+        id: {
+            title: "Pertemuan 4 — Takbir dan Iftitah",
+            date: "Rabu, 23 Desember 2026",
+            topics: "Rukun & syarat shalat · makna takbiratul ihram & hakikat dunia · sabar dan dunia sebagai tangga menuju surga · godaan setan saat takbir · hukum & tata cara doa iftitah · lima versi doa iftitah · tanya jawab (inni wajjahtu, menggabung iftitah, iftitah di shalat sunnah & tarawih)"
+        },
+        en: {
+            title: "Session 4 — Takbir and the Opening Supplication",
+            date: "Wednesday, 23 December 2026",
+            topics: "Pillars & conditions of prayer · the meaning of the opening takbir & the true worth of this world · patience, and this world as a ladder to Paradise · Satan's whispers at the takbir · rulings & manner of the opening supplication · five versions of the opening supplication · Q&A (“innī wajjahtu”, combining versions, the opening supplication in voluntary prayers & tarawih)"
         }
     }
 ];
