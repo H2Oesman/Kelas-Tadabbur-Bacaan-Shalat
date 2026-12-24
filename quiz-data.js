@@ -1205,6 +1205,14 @@ const SESSIONS = [
         id: { title: "Pertemuan 2 — Keagungan Adzan dan Wudhu", infoMissing: "" }
     },
     {
+        n: 3, quiz: "kuis3",
+        youtubeId: null,   // add the YouTube id when the Session 3 recording is available
+        infographic: null,
+        transcript: 3,
+        en: { title: "Session 3 — The Power of Intention", infoMissing: "No summary infographic for session 3 yet.", recMissing: "The session 3 recording is not on the page yet — the transcript has the full lesson." },
+        id: { title: "Pertemuan 3 — Dahsyatnya Niat", infoMissing: "Infografis pertemuan 3 belum ada.", recMissing: "Rekaman pertemuan 3 belum dicantumkan — transkrip memuat seluruh kajian." }
+    },
+    {
         n: 4, quiz: "kuis4",
         youtubeId: "Ex-fJAbJCfU",
         infographic: null,
