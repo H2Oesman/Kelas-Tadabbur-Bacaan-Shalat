@@ -913,8 +913,9 @@ const REF_EN={"Transkrip & Slide Pertemuan 4": "Session 4 transcript & slides","
                 TRANSCRIPTS.forEach(t => {
                     toc += `<li><a class="toc-link" data-target="transkrip${t.n}" data-title="${esc(t[lang].title)}"><span class="toc-label-text">${esc(t[lang].title)}</span><span class="toc-ref">PDF</span></a></li>`;
                 });
-                toc += `</ul><div class="toc-group-label">${M.groupQA}</div><ul class="toc-list">`;
-                QA.forEach((qa,i) => {
+                const SHOW_QA = false;   // Q&A from the group: hidden (set to true to show it again)
+                toc += SHOW_QA ? `</ul><div class="toc-group-label">${M.groupQA}</div><ul class="toc-list">` : `</ul><ul class="toc-list">`;
+                if (SHOW_QA) QA.forEach((qa,i) => {
                     toc += `<li><a class="toc-link" data-target="${qa.id}" data-title="${esc(qa['q_'+lang])}"><span class="toc-label-text">${i+1}. ${esc(qa['q_'+lang])}</span><span class="toc-ref"></span></a></li>`;
                 });
                 toc += `</ul>`;
@@ -998,11 +999,13 @@ const REF_EN={"Transkrip & Slide Pertemuan 4": "Session 4 transcript & slides","
                 body += popClose;
 
                 // Q&A section
+                if (SHOW_QA) {
                 body += popOpen('qa', M.groupQA, 'fa-comments', `${QA.length} ${M.qaWord}`, M);
                 QA.forEach((qa,i) => {
                     body += `<div id="${qa.id}" class="dhikr-card"><div class="theme-title">${i+1}. ${esc(qa['q_'+lang])}</div><div class="answer-box">${esc(qa['a_'+lang])}</div></div>`;
                 });
                 body += popClose;
+                }
                 body += `<div class="note-box"><i class="fas fa-circle-info"></i> ${esc(M.note)}<br><a href="${LINKS.playlist}" target="_blank" data-viewer-title="Playlist — Tadabbur Bacaan Sholat Angkatan 2"><i class="fab fa-youtube"></i> ${MEDIA_LABELS[lang].playlist}: ${LINKS.playlist}</a></div>`;
                 body += `<div class="closing-dua"><span class="closing-icon" aria-hidden="true">🤲</span>${CLOSING[lang].map(p => `<p>${p}</p>`).join('')}</div>`;
 
@@ -1374,7 +1377,7 @@ const REF_EN={"Transkrip & Slide Pertemuan 4": "Session 4 transcript & slides","
             for (const key of params.keys()) {
                 let el = null;
                 if (/^\d+:\d+(-\d+)?$/.test(key)) el = active().querySelector(`#v-${CSS.escape(key)}`) || active().querySelector(`[data-ref="${key}"]`);
-                else if (/^(kuis[12]|ayat|transkrip)$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
+                else if (/^(kuis\d+|ayat|transkrip)$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
                 else if (/^sesi\d+$/i.test(key)) el = active().querySelector('#' + key.toLowerCase());
                 else if (/^(poster|about)$/i.test(key)) { openAbout(); break; }
                 else if (key.toUpperCase() === 'QA') el = active().querySelector('#qa');
