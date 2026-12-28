@@ -1216,7 +1216,7 @@ const SESSIONS = [
         n: 4, quiz: "kuis4",
         youtubeId: "Ex-fJAbJCfU",
         infographic: null,
-        slides: "Slide-Pertemuan-4-Takbir-dan-Doa-Iftitah.pdf",
+        slides: { id: "Slide-Pertemuan-4-Takbir-dan-Doa-Iftitah.pdf", en: "Slides-Session-4-Takbir-and-the-Iftitah-Dua-English.pdf" },   // one PDF per language
         transcript: 4,
         en: { title: "Session 4 — Takbir and the Opening Supplication (Iftitāḥ)", infoMissing: "No summary infographic for session 4 yet." },
         id: { title: "Pertemuan 4 — Takbir dan Doa Iftitah", infoMissing: "Infografis pertemuan 4 belum ada." }
