@@ -37,6 +37,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <meta name="twitter:image:alt" content="Poster Kelas Tadabbur Bacaan Shalat Angkatan 2">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -514,6 +515,9 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .ayah-audio button.playing { background:var(--arabic-color); color:#fff; }
         .doa-toolbar { position:sticky; top:0; z-index:2; justify-content:flex-start; padding:8px 10px; margin:0 0 10px; background:var(--verse-bg); border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
         .dhikr-card.now-playing { outline:3px solid var(--arabic-color); outline-offset:2px; }
+        /* Du'a Arabic in the slides' typeface: Traditional Arabic where installed (Windows, Office), else Amiri, its closest free match */
+        .doa-ar { font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif; font-size: 34px; line-height: 2.1; text-align: right; color: var(--arabic-color); }
+        @media (max-width: 600px) { .doa-ar { font-size: 26px; } }
         .arabic-quran.playing { opacity:.75; }
         .verse-note { background: var(--bonus-bg); border-radius: 12px; padding: 10px 14px; margin: 8px 0 4px; font-size: .92rem; line-height: 1.6; }
         .used-in { font-size: .8rem; font-weight: 600; margin-left: 6px; white-space: normal; }
@@ -985,7 +989,7 @@ const REF_EN={"Transkrip & Slide Pertemuan 4": "Session 4 transcript & slides","
                     G.items.forEach(d => {
                         body += `<div id="${d.id}" class="dhikr-card"><div class="theme-title">${esc(d.title[lang])}${(() => { const se = SESSIONS.find(s => s.n === G.session); if (!se || !se.slides || !d.slide) return ''; const f = typeof se.slides === 'string' ? se.slides : (se.slides[lang] || se.slides.id); return ` <a class="reference-inline" href="${f}#page=${d.slide}" target="_blank" rel="noopener" data-no-popup title="${lang==='en'?'Open the slides at this page':'Buka slide di halaman ini'}"><i class="fas fa-file-pdf"></i> ${lang==='en'?'Slides, p.':'Slide hal.'} ${d.slide}</a>`; })()}</div>
                         <div class="verse-block">
-                            <div class="arabic" dir="rtl" lang="ar">${esc(d.ar)}</div>
+                            <div class="arabic doa-ar" dir="rtl" lang="ar">${esc(d.ar)}</div>
                             <div class="ayah-audio"><label class="speed-sel" title="${lang==='en'?'Speed':'Kecepatan'}">⏩ <select data-speed aria-label="${lang==='en'?'Speed':'Kecepatan'}">${[0.5,0.75,1,1.25,1.5].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label><button type="button" data-play-src="${d.audio}" title="Hisnul Muslim (myislam.org)"><i class="fas fa-play"></i> ${lang==='en'?'Listen':'Dengarkan'}</button></div>
                             <div class="transliteration">${esc(d.tr)}</div>
                             <div class="translation">${esc(lang==='en'?d.ten:d.tid)} <span class="reference-inline">(${esc(d.ref[lang])})</span></div>
