@@ -1217,6 +1217,7 @@ const SESSIONS = [
         youtubeId: "Ex-fJAbJCfU",
         infographic: null,
         slides: { id: "Slide-Pertemuan-4-Takbir-dan-Doa-Iftitah.pdf", en: "Slides-Session-4-Takbir-and-the-Iftitah-Dua-English.pdf" },   // one PDF per language
+        duas: "iftitah",   // the du'as from the slides, with audio: see DUAS below
         transcript: 4,
         en: { title: "Session 4 — Takbir and the Opening Supplication (Iftitāḥ)", infoMissing: "No summary infographic for session 4 yet." },
         id: { title: "Pertemuan 4 — Takbir dan Doa Iftitah", infoMissing: "Infografis pertemuan 4 belum ada." }
@@ -1312,3 +1313,119 @@ const TRANSCRIPTS = [
         }
     }
 ];
+
+/* ---------- Du'as from the session slides, with audio (Hisnul Muslim recordings, myislam.org) ---------- */
+const DUAS = {
+    iftitah: {
+        session: 4,   // slide numbers below are pages of this session's slides PDF
+        id: { title: "Doa Iftitah (Pertemuan 4)", info: "5 doa · Arab, transliterasi, terjemah & audio", button: "Doa Iftitah + audio" },
+        en: { title: "The Iftitah Du'as (Session 4)", info: "5 du'as · Arabic, transliteration, translation & audio", button: "Iftitah du'as + audio" },
+        items: [
+            {
+                "id": "doa4-1",
+                "slide": 9,
+                "title": {
+                    "id": "1. Doa pembersihan — Allāhumma bāʿid",
+                    "en": "1. The du'a of cleansing — Allāhumma bāʿid"
+                },
+                "ar": "اللّهُمَّ باعِدْ بَيني وَبَيْنَ خَطايايَ كَما باعَدْتَ بَيْنَ المَشْرِقِ وَالمَغْرِبْ، اللّهُمَّ نَقِّني مِنْ خَطايايَ كَما يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسْ، اللّهُمَّ اغْسِلْني مِنْ خَطايايَ بِالثَّلجِ وَالماءِ وَالْبَرَدْ",
+                "tr": "Allāhumma bāʿid baynī wa bayna khaṭāyāya kamā bāʿadta baynal-mashriqi wal-maghrib. Allāhumma naqqinī min khaṭāyāya kamā yunaqqath-thawbul-abyaḍu minad-danas. Allāhummaghsilnī min khaṭāyāya bith-thalji wal-māʾi wal-barad.",
+                "tid": "Ya Allah, jauhkanlah antara aku dan kesalahan-kesalahanku sebagaimana Engkau menjauhkan antara timur dan barat. Ya Allah, bersihkanlah aku dari kesalahan-kesalahanku sebagaimana kain putih dibersihkan dari kotoran. Ya Allah, cucilah aku dari kesalahan-kesalahanku dengan salju, air, dan es (embun beku).",
+                "ten": "O Allah, put as much distance between me and my sins as You have put between the East and the West. O Allah, cleanse me of my sins as a white garment is cleansed of dirt. O Allah, wash me of my sins with snow, water and hail.",
+                "ref": {
+                    "id": "HR. Bukhari no. 744; Muslim no. 598",
+                    "en": "Sahih al-Bukhari 744; Sahih Muslim 598"
+                },
+                "note": {
+                    "id": "Biasa dibaca Nabi ﷺ dalam shalat fardhu (siang).",
+                    "en": "The Prophet ﷺ usually recited it in the obligatory (daytime) prayers."
+                },
+                "audio": "https://myislam.sfo3.digitaloceanspaces.com/hisnul-muslim/27.mp3"
+            },
+            {
+                "id": "doa4-2",
+                "slide": 13,
+                "title": {
+                    "id": "2. Doa pengukuhan — Wajjahtu wajhiya",
+                    "en": "2. The du'a of affirmation — Wajjahtu wajhiya"
+                },
+                "ar": "وَجَّهتُ وَجْهِيَ لِلَّذي فَطَرَ السَّمواتِ وَالأَرْضَ حَنيفَاً وَما أَنا مِنَ المشْرِكين، إِنَّ صَلاتي وَنُسُكي وَمَحْيايَ وَمَماتي للهِ رَبِّ العالَمين، لا شَريكَ لَهُ وَبِذلكَ أُمِرْتُ وَأَنا مِنَ المسْلِمين. اللّهُمَّ أَنْتَ المَلِكُ لا إِلهَ إِلاّ أَنْت، أَنْتَ رَبِّي وَأَنا عَبْدُك، ظَلَمْتُ نَفْسي وَاعْتَرَفْتُ بِذَنْبي فَاغْفِرْ لي ذُنوبي جَميعاً إِنَّه لا يَغْفِرُ الذُّنوبَ إلاّ أَنْت، وَاهْدِني لأَحْسَنِ الأَخْلاقِ لا يَهْدي لأَحْسَنِها إِلاّ أَنْت، وَاصْرِف عَنّي سَيِّئَها لا يَصْرِفُ عَنّي سَيِّئَها إِلاّ أَنْت، لَبَّيْكَ وَسَعْدَيْك، وَالخَيْرُ كُلُّهُ بِيَدَيْك، وَالشَّرُّ لَيْسَ إِلَيْك، أَنا بِكَ وَإِلَيْك، تَبارَكْتَ وَتَعالَيتَ، أَسْتَغْفِرُكَ وَأَتوبُ إِلَيك",
+                "tr": "Wajjahtu wajhiya lilladhī faṭaras-samāwāti wal-arḍa ḥanīfan wa mā ana minal-mushrikīn. Inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-ʿālamīn, lā sharīka lahu wa bidhālika umirtu wa ana minal-muslimīn. Allāhumma antal-maliku lā ilāha illā ant. Anta rabbī wa ana ʿabduk, ẓalamtu nafsī waʿtaraftu bidhanbī faghfir lī dhunūbī jamīʿan, innahu lā yaghfirudh-dhunūba illā ant. Wahdinī li-aḥsanil-akhlāqi lā yahdī li-aḥsanihā illā ant, waṣrif ʿannī sayyiʾahā lā yaṣrifu ʿannī sayyiʾahā illā ant. Labbayka wa saʿdayk, wal-khayru kulluhu biyadayk, wash-sharru laysa ilayk. Ana bika wa ilayk, tabārakta wa taʿālayt, astaghfiruka wa atūbu ilayk.",
+                "tid": "Aku hadapkan wajahku kepada Dzat yang telah menciptakan langit dan bumi dengan lurus dan berserah diri, dan aku bukanlah termasuk orang-orang yang menyekutukan-Nya. Sesungguhnya shalatku, ibadahku, hidupku, dan matiku adalah untuk Allah, Tuhan semesta alam. Tiada sekutu bagi-Nya, dan dengan demikianlah aku diperintahkan, dan aku termasuk orang-orang yang berserah diri. Ya Allah, Engkaulah Raja, tiada ilah (sesembahan) selain Engkau. Engkaulah Tuhanku, dan aku adalah hamba-Mu. Aku telah menzalimi diriku sendiri dan aku mengakui dosaku, maka ampunilah seluruh dosaku, sesungguhnya tidak ada yang dapat mengampuni dosa kecuali Engkau. Tunjukkanlah aku kepada akhlak yang terbaik, karena tidak ada yang dapat menunjukkannya kecuali Engkau. Dan jauhkanlah aku dari akhlak yang buruk, karena tidak ada yang dapat menjauhkannya dariku kecuali Engkau. Aku memenuhi panggilan-Mu dan bersiap sedia untuk-Mu. Seluruh kebaikan ada di tangan-Mu, dan keburukan tidak berasal dari-Mu. Aku bergantung kepada-Mu dan akan kembali kepada-Mu. Maha Suci Engkau dan Maha Tinggi Engkau. Aku memohon ampunan kepada-Mu dan bertaubat kepada-Mu.",
+                "ten": "I have turned my face to the One who created the heavens and the earth, upright, and I am not one of those who associate partners with Him. Indeed my prayer, my worship, my life and my death are for Allah, Lord of the worlds. He has no partner; with this I have been commanded, and I am one of those who submit. O Allah, You are the King; there is no god but You. You are my Lord and I am Your servant. I have wronged myself and I admit my sin, so forgive all my sins, for none forgives sins but You. Guide me to the best of character, for none guides to it but You, and turn bad character away from me, for none turns it away from me but You. Here I am at Your service and at Your call. All good is in Your hands, and evil does not come from You. I rely on You and return to You. Blessed and exalted are You. I ask Your forgiveness and turn to You in repentance.",
+                "ref": {
+                    "id": "HR. Muslim no. 771",
+                    "en": "Sahih Muslim 771"
+                },
+                "note": {
+                    "id": "Sering dibaca Nabi ﷺ dalam shalat malam.",
+                    "en": "The Prophet ﷺ often recited it in the night prayer."
+                },
+                "audio": "https://myislam.sfo3.digitaloceanspaces.com/hisnul-muslim/29.mp3"
+            },
+            {
+                "id": "doa4-3",
+                "slide": 20,
+                "title": {
+                    "id": "3. Subḥānakallāhumma",
+                    "en": "3. Subḥānakallāhumma"
+                },
+                "ar": "سُبْحانَكَ اللّهُمَّ وَبِحَمْدِكَ، وَتَبارَكَ اسْمُكَ، وَتَعالى جَدُّكَ، وَلا إِلهَ غَيْرُك",
+                "tr": "Subḥānakallāhumma wa biḥamdika, wa tabārakasmuka, wa taʿālā jadduka, wa lā ilāha ghayruk.",
+                "tid": "Maha Suci Engkau ya Allah dan dengan memuji-Mu, Maha Agung nama-Mu dan Maha Tinggi keagungan-Mu, dan tiada Tuhan selain Engkau.",
+                "ten": "Glory be to You, O Allah, and with Your praise. Blessed is Your Name, exalted is Your majesty, and there is no god but You.",
+                "ref": {
+                    "id": "HR. Muslim no. 399 (dari ‘Umar r.a.); Abu Dawud no. 775; At-Tirmidzi no. 242",
+                    "en": "Sahih Muslim 399 (from ‘Umar); Sunan Abi Dawud 775; Jami‘ at-Tirmidhi 242"
+                },
+                "note": {
+                    "id": "Doa pendek — cocok bagi imam agar tidak memberatkan makmum.",
+                    "en": "A short one — suited to an imam, so as not to burden those behind him."
+                },
+                "audio": "https://myislam.sfo3.digitaloceanspaces.com/hisnul-muslim/28.mp3"
+            },
+            {
+                "id": "doa4-4",
+                "slide": 21,
+                "title": {
+                    "id": "4. Allāhu akbaru kabīrā",
+                    "en": "4. Allāhu akbaru kabīrā"
+                },
+                "ar": "اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا",
+                "tr": "Allāhu akbaru kabīrā, wal-ḥamdu lillāhi kathīrā, wa subḥānallāhi bukratan wa aṣīlā.",
+                "tid": "Allah Maha Besar dengan sebesar-besarnya, segala puji bagi Allah dengan pujian yang banyak, dan Maha Suci Allah di waktu pagi dan petang.",
+                "ten": "Allah is the Greatest, greatly; much praise be to Allah; and glory be to Allah morning and evening.",
+                "ref": {
+                    "id": "HR. Muslim no. 601",
+                    "en": "Sahih Muslim 601"
+                },
+                "note": {
+                    "id": "Rekaman mengikuti lafaz Hisnul Muslim no. 31: setiap kalimat dibaca 3×, lalu ditutup ta‘awwudh (A‘ūdhu billāhi minasy-syaiṭān…).",
+                    "en": "The recording follows the wording of Hisnul Muslim no. 31: each phrase three times, then the ta‘awwudh (A‘ūdhu billāhi minash-shayṭān…)."
+                },
+                "audio": "https://myislam.sfo3.digitaloceanspaces.com/hisnul-muslim/31.mp3"
+            },
+            {
+                "id": "doa4-5",
+                "slide": 22,
+                "title": {
+                    "id": "5. Allāhumma rabba Jibrīla",
+                    "en": "5. Allāhumma rabba Jibrīla"
+                },
+                "ar": "اللّهُمَّ رَبَّ جِبْرائيلَ وَميكائيلَ وَإِسْرافيلَ، فاطِرَ السَّمواتِ وَالأَرْضِ، عالِمَ الغَيْبِ وَالشَّهادَةِ، أَنْتَ تَحْكُمُ بَيْنَ عِبادِكَ فيما كانوا فيهِ يَخْتَلِفون، اهدِني لِما اخْتُلِفَ فيهِ مِنَ الْحَقِّ بِإِذْنِك، إِنَّكَ تَهْدي مَنْ تَشاءُ إِلى صِراطٍ مُسْتَقيم",
+                "tr": "Allāhumma rabba Jibrīla wa Mīkāʾīla wa Isrāfīl, fāṭiras-samāwāti wal-arḍ, ʿālimal-ghaybi wash-shahādah, anta taḥkumu bayna ʿibādika fīmā kānū fīhi yakhtalifūn. Ihdinī limakhtulifa fīhi minal-ḥaqqi bi-idhnik, innaka tahdī man tashāʾu ilā ṣirāṭin mustaqīm.",
+                "tid": "Ya Allah, Rabb malaikat Jibril, Mikail, dan Israfil, Pencipta langit dan bumi, Yang mengetahui yang ghaib dan yang nyata. Engkaulah hakim di antara hamba-hamba-Mu dalam hal-hal yang mereka perselisihkan. Tunjukkanlah aku kebenaran dalam apa yang diperselisihkan, dengan izin-Mu. Sesungguhnya Engkau memberi petunjuk menuju jalan yang lurus kepada siapa saja yang Engkau kehendaki.",
+                "ten": "O Allah, Lord of Jibril, Mika'il and Israfil, Creator of the heavens and the earth, Knower of the unseen and the seen. You judge between Your servants in what they used to differ over. Guide me, by Your leave, to the truth in what they differ over. Indeed, You guide whom You will to a straight path.",
+                "ref": {
+                    "id": "HR. Muslim no. 770",
+                    "en": "Sahih Muslim 770"
+                },
+                "note": {
+                    "id": "Dibaca Nabi ﷺ saat membuka shalat malam.",
+                    "en": "The Prophet ﷺ opened his night prayer with it."
+                },
+                "audio": "https://myislam.sfo3.digitaloceanspaces.com/hisnul-muslim/30.mp3"
+            }
+        ]
+    }
+};
