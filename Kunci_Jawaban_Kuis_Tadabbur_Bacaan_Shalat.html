@@ -512,6 +512,8 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .ayah-audio button { font:inherit; font-size:.85rem; cursor:pointer; border:1.5px solid var(--arabic-color); color:var(--arabic-color); background:transparent; border-radius:999px; padding:4px 12px; line-height:1.3; }
         .ayah-audio button:hover { opacity:.85; }
         .ayah-audio button.playing { background:var(--arabic-color); color:#fff; }
+        .doa-toolbar { position:sticky; top:0; z-index:2; justify-content:flex-start; padding:8px 10px; margin:0 0 10px; background:var(--verse-bg); border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+        .dhikr-card.now-playing { outline:3px solid var(--arabic-color); outline-offset:2px; }
         .arabic-quran.playing { opacity:.75; }
         .verse-note { background: var(--bonus-bg); border-radius: 12px; padding: 10px 14px; margin: 8px 0 4px; font-size: .92rem; line-height: 1.6; }
         .used-in { font-size: .8rem; font-weight: 600; margin-left: 6px; white-space: normal; }
@@ -815,26 +817,29 @@ const REF_EN={"Transkrip & Slide Pertemuan 4": "Session 4 transcript & slides","
                 const BASE = 'https://everyayah.com/data/Alafasy_128kbps/', pad = n => String(n).padStart(3,'0');
                 const au = new Audio(); au.preload = 'none';
                 const SPEEDS = [0.5,0.75,1,1.25,1.5];
-                const speed = () => { let v = 1; try { v = parseFloat(localStorage.getItem('ti_speed')); } catch(e){} return SPEEDS.includes(v) ? v : 1; };
+                const DEFAULT_SPEED = 1.5;   // used until a speed has been chosen
+                const speed = () => { let v = DEFAULT_SPEED; try { v = parseFloat(localStorage.getItem('ti_speed')); } catch(e){} return SPEEDS.includes(v) ? v : DEFAULT_SPEED; };
                 const syncSel = () => document.querySelectorAll('select[data-speed]').forEach(x => { x.value = String(speed()); });
                 document.addEventListener('change', e => { const sel = e.target.closest && e.target.closest('select[data-speed]'); if (!sel) return;
                     const v = parseFloat(sel.value); try { localStorage.setItem('ti_speed', String(v)); } catch(e){} au.defaultPlaybackRate = au.playbackRate = v; syncSel(); });
                 new MutationObserver(syncSel).observe(document.body, { childList: true, subtree: true });
                 syncSel();
-                let q = [], i = 0, btn = null, label = '';
+                let q = [], i = 0, btn = null, label = '', seqIds = null;
+                const mark = () => { document.querySelectorAll('.dhikr-card.now-playing').forEach(c => c.classList.remove('now-playing')); if (seqIds && seqIds[i]) document.querySelectorAll('#' + seqIds[i]).forEach(c => { if (c.offsetParent) { c.classList.add('now-playing'); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }); };
                 const en = () => !document.getElementById('english-content').classList.contains('hidden');
-                function reset(){ au.pause(); q = []; if (btn){ btn.classList.remove('playing'); btn.innerHTML = label; const ar = btn.closest('.verse-block') && btn.closest('.verse-block').querySelector('.arabic-quran,.arabic'); if (ar) ar.classList.remove('playing'); } btn = null; }
-                function next(){ if (i >= q.length) return reset(); au.src = q[i]; au.defaultPlaybackRate = au.playbackRate = speed(); au.play().catch(fail); }
+                function reset(){ au.pause(); q = []; seqIds = null; mark(); if (btn){ btn.classList.remove('playing'); btn.innerHTML = label; const ar = btn.closest('.verse-block') && btn.closest('.verse-block').querySelector('.arabic-quran,.arabic'); if (ar) ar.classList.remove('playing'); } btn = null; }
+                function next(){ if (i >= q.length) return reset(); mark(); au.src = q[i]; au.defaultPlaybackRate = au.playbackRate = speed(); au.play().catch(fail); }
                 function fail(){ const b = btn; reset(); if (b) { const t = b.innerHTML; b.textContent = en() ? 'Audio unavailable — check connection' : 'Audio tidak tersedia — periksa koneksi'; setTimeout(() => { b.innerHTML = t; }, 3000); } }
                 au.addEventListener('ended', () => { i++; next(); });
                 au.addEventListener('error', () => { if (q.length) fail(); });
                 document.addEventListener('click', e => {
-                    const b = e.target.closest('[data-play-ref],[data-play-src]'); if (!b) return;
+                    const b = e.target.closest('[data-play-ref],[data-play-src],[data-play-seq]'); if (!b) return;
                     e.preventDefault();
                     if (btn === b) return reset();          // second tap = stop
                     reset();
                     q = [];
-                    if (b.dataset.playSrc) q.push(b.dataset.playSrc);
+                    if (b.dataset.playSeq) { seqIds = []; JSON.parse(b.dataset.playSeq).forEach(([id, src]) => { q.push(src); seqIds.push(id); }); }
+                    else if (b.dataset.playSrc) q.push(b.dataset.playSrc);
                     else { const [sur, ay] = b.dataset.playRef.split(':'), [a1, a2 = a1] = ay.split('-').map(Number);
                            for (let a = a1; a <= a2; a++) q.push(BASE + pad(sur) + pad(a) + '.mp3'); }
                     i = 0; btn = b; label = b.innerHTML; b.classList.add('playing');
@@ -976,6 +981,7 @@ const REF_EN={"Transkrip & Slide Pertemuan 4": "Session 4 transcript & slides","
                 if (typeof DUAS !== 'undefined') Object.keys(DUAS).forEach(k => {
                     const G = DUAS[k];
                     body += popOpen('doa-' + k, G[lang].title, 'fa-hands-praying', G[lang].info, M);
+                    body += `<div class="ayah-audio doa-toolbar"><label class="speed-sel" title="${lang==='en'?'Speed':'Kecepatan'}">⏩ ${lang==='en'?'Speed':'Kecepatan'} <select data-speed aria-label="${lang==='en'?'Speed':'Kecepatan'}">${[0.5,0.75,1,1.25,1.5].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label><button type="button" data-play-seq='${esc(JSON.stringify(G.items.map(d => [d.id, d.audio])))}'><i class="fas fa-play"></i> ${lang==='en'?'Play all':'Putar semua'}</button></div>`;
                     G.items.forEach(d => {
                         body += `<div id="${d.id}" class="dhikr-card"><div class="theme-title">${esc(d.title[lang])}${(() => { const se = SESSIONS.find(s => s.n === G.session); if (!se || !se.slides || !d.slide) return ''; const f = typeof se.slides === 'string' ? se.slides : (se.slides[lang] || se.slides.id); return ` <a class="reference-inline" href="${f}#page=${d.slide}" target="_blank" rel="noopener" data-no-popup title="${lang==='en'?'Open the slides at this page':'Buka slide di halaman ini'}"><i class="fas fa-file-pdf"></i> ${lang==='en'?'Slides, p.':'Slide hal.'} ${d.slide}</a>`; })()}</div>
                         <div class="verse-block">
