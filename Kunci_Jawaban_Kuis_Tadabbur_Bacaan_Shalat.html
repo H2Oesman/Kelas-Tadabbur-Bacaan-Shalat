@@ -43,7 +43,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <style>
     <style>
         @font-face {
-            font-family: 'AmiriQuran';
+            font-family: KFGQPCHAFS, 'AmiriQuran';
             src: local('Amiri Quran'), local('Traditional Arabic'), local('Scheherazade New');
         }
         * { box-sizing: border-box; }
@@ -88,7 +88,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
             --badge-text: #93c5fd;
         }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: KFGQPCHAFS, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.8;
             margin: 0;
             padding: 20px;
@@ -109,7 +109,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         a:hover { color: var(--link-hover); text-decoration: underline; }
         .arabic {
             scroll-margin-top: 110px;
-            font-family: 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
+            font-family: KFGQPCHAFS, 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
             font-size: 34px;
             text-align: right;
             direction: rtl;
@@ -123,7 +123,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         }
         .arabic-quran {
             scroll-margin-top: 110px;
-            font-family: 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
+            font-family: KFGQPCHAFS, 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
             font-size: 40px;
             text-align: right;
             direction: rtl;
@@ -157,7 +157,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .dark-mode .translation { background: rgba(255, 255, 255, 0.05); }
         .bismillah {
             text-align: center;
-            font-family: 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
+            font-family: KFGQPCHAFS, 'AmiriQuran', 'Uthmanic Script', 'Traditional Arabic', 'Scheherazade New', serif;
             font-size: 46px;
             color: var(--arabic-color);
             margin: 0 0 20px;
@@ -476,8 +476,8 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .about-overlay[hidden] { display: none; }
         .about-win { position: relative; width: min(820px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #fdf3e5; color: #2b2017; border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,0.35); padding: 46px 48px 54px; transform: translateY(14px) scale(0.98); transition: transform 0.25s ease; }
         .about-overlay.show .about-win { transform: none; }
-        .about-win h2 { font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700; color: #3d2412; text-align: center; letter-spacing: 0.08em; text-transform: uppercase; font-size: clamp(1.61rem, 4.6vw, 2.875rem); line-height: 1.2; margin: 0 0 28px; }
-        .about-box { position: relative; z-index: 1; background: #d3b78a; padding: 28px 30px; box-shadow: 0 22px 26px -18px rgba(0,0,0,0.45); font-family: 'Open Sans', 'Segoe UI', sans-serif; font-size: 1.173rem; line-height: 1.75; letter-spacing: 0.06em; }
+        .about-win h2 { font-family: KFGQPCHAFS, 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700; color: #3d2412; text-align: center; letter-spacing: 0.08em; text-transform: uppercase; font-size: clamp(1.61rem, 4.6vw, 2.875rem); line-height: 1.2; margin: 0 0 28px; }
+        .about-box { position: relative; z-index: 1; background: #d3b78a; padding: 28px 30px; box-shadow: 0 22px 26px -18px rgba(0,0,0,0.45); font-family: KFGQPCHAFS, 'Open Sans', 'Segoe UI', sans-serif; font-size: 1.173rem; line-height: 1.75; letter-spacing: 0.06em; }
         .about-box p { margin: 0 0 1.1em; }
         .about-box p:last-child { margin-bottom: 0; }
         .about-box strong { font-weight: 700; }
@@ -502,7 +502,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .closing-dua .closing-icon { font-style: normal; display: block; font-size: 1.794rem; margin-bottom: 4px; }
         .closing-dua p { margin: 0 0 8px; }
         .closing-dua p:last-child { margin-bottom: 0; font-size: 0.92em; opacity: 0.85; }
-        .closing-dua .ar-word { font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif; font-style: normal; font-size: 1.69em; color: var(--arabic-color); unicode-bidi: isolate; }
+        .closing-dua .ar-word { font-family: KFGQPCHAFS, 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif; font-style: normal; font-size: 1.69em; color: var(--arabic-color); unicode-bidi: isolate; }
         @media (max-width: 700px) { .closing-dua { margin: 18px auto 2px; padding: 11px 16px; font-size: 0.989rem; line-height: 1.55; } }
         /* ---- Footer (same as Arrahman_Umrah.html) ---- */
         footer { text-align: center; margin-top: 28px; font-size: 13px; line-height: 1.5; opacity: 0.7; }
@@ -516,7 +516,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .doa-toolbar { position:sticky; top:0; z-index:2; justify-content:flex-start; padding:8px 10px; margin:0 0 10px; background:var(--verse-bg); border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
         .dhikr-card.now-playing { outline:3px solid var(--arabic-color); outline-offset:2px; }
         /* Du'a Arabic in the slides' typeface: Traditional Arabic where installed (Windows, Office), else Amiri, its closest free match */
-        .doa-ar { font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif; font-size: 34px; line-height: 2.1; text-align: right; color: var(--arabic-color); }
+        .doa-ar { font-family: KFGQPCHAFS, 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif; font-size: 34px; line-height: 2.1; text-align: right; color: var(--arabic-color); }
         @media (max-width: 600px) { .doa-ar { font-size: 26px; } }
         .arabic-quran.playing { opacity:.75; }
         .verse-note { background: var(--bonus-bg); border-radius: 12px; padding: 10px 14px; margin: 8px 0 4px; font-size: .92rem; line-height: 1.6; }
@@ -753,6 +753,12 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
 @media (max-width:480px){.container .ti-top a{font-size:13px;padding:5px 12px}.container .ti-top .ti-x{display:none}}
 .container:has(#english-content.hidden) .ti-en,.container:has(#indonesian-content.hidden) .ti-id{display:none}
 @media print{.ti-back{display:none}}
+</style>
+<style id="ti-quran-font">
+/* Arabic in the Mushaf Madinah typeface (KFGQPC Uthmanic Script HAFS, King Fahd Glorious Qur'an Printing Complex).
+   unicode-range keeps it to Arabic letters, so Latin text keeps its own font. */
+@font-face { font-family: KFGQPCHAFS; src: url("https://h2oesman.github.io/Taman_Ilmu/fonts/KFGQPC-Uthmanic-Script-HAFS.otf") format("opentype"); font-display: swap;
+  unicode-range: U+0600-060B, U+060D-061A, U+061C-061E, U+0620-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 </style>
 </head>
 <body>

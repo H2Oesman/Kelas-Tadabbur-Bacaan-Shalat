@@ -37,9 +37,15 @@
         location.replace('Kunci_Jawaban_Kuis_Tadabbur_Bacaan_Shalat.html' + location.search + location.hash);
     </script>
     <noscript><meta http-equiv="refresh" content="0; url=Kunci_Jawaban_Kuis_Tadabbur_Bacaan_Shalat.html" /></noscript>
+<style id="ti-quran-font">
+/* Arabic in the Mushaf Madinah typeface (KFGQPC Uthmanic Script HAFS, King Fahd Glorious Qur'an Printing Complex).
+   unicode-range keeps it to Arabic letters, so Latin text keeps its own font. */
+@font-face { font-family: KFGQPCHAFS; src: url("https://h2oesman.github.io/Taman_Ilmu/fonts/KFGQPC-Uthmanic-Script-HAFS.otf") format("opentype"); font-display: swap;
+  unicode-range: U+0600-060B, U+060D-061A, U+061C-061E, U+0620-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+</style>
 </head>
 <body>
-    <p style="font-family: sans-serif; text-align: center; margin-top: 40px;">
+    <p style="font-family: KFGQPCHAFS, sans-serif; text-align: center; margin-top: 40px;">
         <a href="Kunci_Jawaban_Kuis_Tadabbur_Bacaan_Shalat.html">Kunci Jawaban Kuis — Tadabbur Bacaan Shalat</a>
     </p>
 </body>
